@@ -26,3 +26,18 @@
 **Changements** : exposants, λ et multiplicateurs de mouvement de cote mis à jour ; Monte Carlo utilisé pour le placé dans les deux disciplines ; valeur minimale portée à 1,20 ; Kelly réduit à 10 % ; tables des jockeys et entraîneurs ajoutées.
 
 **Conclusion** : sur deux ans, aucune méthode testée ne bat la commission du PMU de façon stable.
+
+## 03/12/2026 — test de contrôle sur 100 courses de novembre 2026 (tirage au hasard)
+
+Méthode appliquée telle quelle (cote au départ, exposant du biais, Monte Carlo pour le placé, Harville escompté pour le couplé) :
+
+| | Trouvés | Attendus par le modèle |
+|---|---|---|
+| Gagnant (1er choix) | 28 / 100 | 32,3 |
+| Placé (1er choix) | 66 / 100 | 63,1 |
+| Meilleur couplé gagnant | 13 / 100 | 15,4 |
+
+- Rang du vrai gagnant dans le classement du modèle : 1er dans 28 courses, 2e dans 16, 3e dans 13, 4e dans 14, au-delà dans 29. Cote médiane des gagnants : 6,2.
+- 1 € gagnant sur chaque premier choix : −16,7 € pour 100 € misés.
+- Écarts compatibles avec le hasard : l'écart type est d'environ ±4,7 gagnants sur 100 courses. **Aucun réglage modifié.**
+- **Démonstration du sur-apprentissage** : un modèle à 119 paramètres réglé sur ces courses trouve 64 % des gagnants sur elles, mais seulement 16 % sur 1 000 autres courses de novembre, contre 32 % pour la méthode actuelle. Ne jamais régler la méthode pour « coller » à un petit échantillon de courses connues.
