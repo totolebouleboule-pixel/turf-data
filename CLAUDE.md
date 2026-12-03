@@ -3,8 +3,8 @@
 Dépôt de l'utilisateur pour ses analyses de courses PMU. Répondre en français.
 
 ## Contenu
-- `data/` : historique des courses (CSV produits par `scripts/telecharger_historique_pmu.py`). Un fichier par période ; `data/quotidien/AAAA-MM.csv` pour les ajouts journaliers.
-- `config/reglages.json` : paramètres calibrés de la méthode. Les lire avant chaque analyse ; ils priment sur les valeurs par défaut de la compétence `analyse-turf-probabiliste`.
+- `data/` : historique des courses produit par `scripts/telecharger_historique_pmu.py`. Base : `data/historique_2024-12-02_2026-12-01.csv.gz` (compressé, pandas le lit directement) ; ajouts journaliers dans `data/quotidien/AAAA-MM.csv`. Ne jamais pousser de fichier de plus de 90 Mo : compresser en .gz.
+- `config/reglages.json` : paramètres calibrés de la méthode (historique et résultats dans `config/historique_calibrations.md`). `config/jockeys_12mois.csv` et `config/entraineurs_12mois.csv` : taux de victoire des 12 derniers mois par discipline. Les lire avant chaque analyse ; ils priment sur les valeurs par défaut de la compétence `analyse-turf-probabiliste`.
 - `scripts/` : téléchargement (`telecharger_historique_pmu.py`), variables (`features.py`), calibration (`model.py`, `litt.py`), Monte Carlo (`monte_carlo.py`, `test_mc.py`). Fichier analysé : variable d'environnement `TURF_CSV`.
 - `journal/paris.csv` : paris proposés chaque matin et leur résultat (date, réunion, course, nom_course, pari, probabilité, cote_matin, valeur, mise_unites, resultat, gain_unites).
 
@@ -19,4 +19,4 @@ Dépôt de l'utilisateur pour ses analyses de courses PMU. Répondre en françai
 4. Si l'accès au PMU est bloqué depuis le shell (403), ne pas contourner : le signaler dans le rapport et ne pousser que le journal.
 
 ## Recalibration (dimanche)
-Concaténer `data/*.csv` et `data/quotidien/*.csv`, entraîner sur tout sauf les 6 derniers mois (ou les 30 % les plus récents si moins d'un an), tester sur la période récente, par discipline (plat, trot). Ne modifier un paramètre de `config/reglages.json` que si le test s'améliore. Noter les résultats dans `config/historique_calibrations.md`.
+Concaténer `data/*.csv.gz` et `data/quotidien/*.csv`, recalculer les tables jockeys et entraîneurs sur 12 mois glissants, entraîner sur tout sauf les 6 derniers mois (ou les 30 % les plus récents si moins d'un an), tester sur la période récente, par discipline (plat, trot). Ne modifier un paramètre de `config/reglages.json` que si le test s'améliore. Noter les résultats dans `config/historique_calibrations.md`.

@@ -1,29 +1,47 @@
 {
-  "version": "2026-12-03",
-  "source_calibration": "data/apercu_2026-09_2026-11.csv (458 courses, 02/09-02/11/2026)",
+  "version": "2026-12-03-2ans",
+  "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
+  "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
-    "exposant_biais_favori_outsider": {"PLAT": 1.13, "TROT": 1.11},
-    "derive_cote_monte_plus_25pct_multiplicateur": 0.55,
-    "derive_cote_baisse_plus_25pct_multiplicateur": 1.5,
-    "ajustement_criteres_max_si_cote_depart": 0.10
+    "exposant_biais_favori_outsider": {"PLAT": 1.116, "TROT": 1.114, "OBSTACLE": 1.064},
+    "multiplicateur_mouvement_cote_vs_proba_matin": {
+      "baisse_plus_40pct": 2.16,
+      "baisse_20_40pct": 1.47,
+      "baisse_5_20pct": 1.16,
+      "stable_5pct": 1.0,
+      "hausse_5_20pct": 0.87,
+      "hausse_20_40pct": 0.75,
+      "hausse_40_100pct": 0.55,
+      "hausse_plus_100pct": 0.27
+    },
+    "ajustement_criteres_max_si_cote_depart": 0.0,
+    "combinaison_matin_benter": {"PLAT": {"log_proba_matin": 0.907, "log_proba_criteres": 0.317}, "TROT": {"log_proba_matin": 0.975, "log_proba_criteres": 0.167}}
   },
   "couple": {
-    "lambda_harville": {"PLAT": 1.0, "TROT": 0.75},
-    "monte_carlo_place": {"PLAT": false, "TROT": true}
+    "lambda_harville": {"PLAT": 0.91, "TROT": 0.80, "OBSTACLE": 1.0},
+    "monte_carlo_place": {"PLAT": true, "TROT": true}
   },
   "criteres_sans_cote": {
+    "ordre_importance": ["taux de victoire du jockey (12 mois)", "taux de victoire de l'entraîneur (12 mois)", "taux de victoire en carrière", "classe (gains par course vs lot)", "placé à la dernière course", "taux de places en carrière", "corde basse en plat"],
+    "tables": {"jockeys": "config/jockeys_12mois.csv", "entraineurs": "config/entraineurs_12mois.csv"},
+    "precision_test": {"PLAT": "1er choix gagne 22,4 % (cote : 30,7 %)", "TROT": "1er choix gagne 25,1 % (cote : 35,3 %)"},
     "forme_decroissance": 0.75,
-    "classe_gains_par_course": {"quart_sup": 1.0, "deuxieme_quart": 0.4, "moitie_inf": -0.5},
-    "poids_leger_1_5kg_sous_moyenne": -0.3,
+    "poids_leger": "aucun avantage",
     "trot_deferre_4_pieds": 0.3,
     "trot_deferre_premiere_fois": 0.5,
     "temperature_softmax": 3
   },
   "paris": {
     "cote_max": 20,
-    "valeur_min": 1.10,
-    "valeur_opportunite_rare": 1.25,
-    "fraction_kelly": 0.25,
-    "paris_par_jour_max": 3
+    "valeur_min": 1.20,
+    "valeur_opportunite_rare": 1.30,
+    "condition_avant_depart": "ne pas jouer si la cote a monté de plus de 25 % depuis le matin",
+    "fraction_kelly": 0.10,
+    "paris_par_jour_max": 3,
+    "rendement_reference_test": {
+      "favori_au_depart_PLAT": -0.134, "favori_au_depart_TROT": -0.103,
+      "favori_du_matin_cote_baisse_10pct_PLAT": -0.057, "favori_du_matin_cote_baisse_10pct_TROT": -0.112,
+      "trot_valeur_matin_1_2_sur_18_mois": -0.038
+    }
   }
 }
