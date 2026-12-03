@@ -1,0 +1,9 @@
+modele,gagnants_1er,rendement_1er,logloss,err_calib,valeur>=1.2,valeur>=1.5,valeur>=2.0
+Marché du matin (cote corrigée),0.3084,-0.1391,1.9777,0.0083,"5177 paris, -20.1%","1672 paris, -7.9%","348 paris, +7.3%"
+Marché au départ (cote corrigée),0.3394,-0.1197,1.863,0.0034,"0 paris, -100.0%","0 paris, -100.0%","0 paris, -100.0%"
+Équation officielle au départ (v2),0.3417,-0.1018,1.8593,0.0019,"38 paris, -7.4%","0 paris, -100.0%","0 paris, -100.0%"
+"NOTRE COTE, arbres (arbres moyens)",0.2529,-0.1541,2.0843,0.0017,"9246 paris, -20.0%","4733 paris, -21.2%","1580 paris, -18.9%"
+"NOTRE COTE, équation (18 critères)",0.2523,-0.1757,2.1087,0.0045,"8596 paris, -23.1%","4456 paris, -25.2%","1474 paris, -31.2%"
+"NOTRE COTE, moyenne des deux",0.2547,-0.1795,2.0864,0.0031,"8760 paris, -21.5%","4415 paris, -22.7%","1380 paris, -28.5%"
+Notre cote + marché du départ (Benter),0.3405,-0.1096,1.8629,0.0042,"2 paris, +5.0%","0 paris, -100.0%","0 paris, -100.0%"
+Notre cote + marché du matin (Benter),0.3086,-0.1482,1.9632,0.0079,"4675 paris, -24.2%","1195 paris, -14.3%","174 paris, -10.6%"

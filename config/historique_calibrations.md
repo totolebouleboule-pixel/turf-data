@@ -255,3 +255,19 @@ Script : `scripts/simplification_modele_complexe.py` (résultats : `journal/test
 | Matin | Nouvelle équation (cote + 4 critères) | 31,0 % | 1,9600 | 4 / 7 |
 
 **Changements** : au départ, la nouvelle équation remplace la v1 pour les probabilités (`modele_optimal.depart_v2`, `scripts/equation_depart_v2.py`, utilisée par `scripts/probas_course.py` et donc par le Monte Carlo avec aléas) : test amélioré (logloss −0,0010, calibration 0,0019 contre 0,0026, 6 mois sur 7). Le matin, les arbres simplifiés prévoient nettement mieux les probabilités (−0,010) mais pas plus de gagnants : non branchés pour l'instant (choix laissé à l'utilisateur). Rendement toujours négatif pour tous les modèles (1er choix : −10 % au départ).
+
+## 03/12/2026 (nuit) — notre propre cote, sans aucune cote du marché
+
+Script : `scripts/modele_sans_cote.py` (résultats : `journal/tests/modele_sans_cote_2026-12-03.csv`). Modèle « fondamental » appris sur toutes les courses de déc. 2024 → fév. 2026 (39 335 courses avec arrivée au total), choisi sur mars → mai 2026, testé sur juin → déc. 2026 (6 754 courses avec cotes, résultats masqués). Critères : jockey, classe (gains par course), entraîneur, Elo des confrontations, forme, âge, repos, corde, régularité, carrière, expérience, poids, disqualifications récentes. Notre cote = 1 / probabilité.
+
+| Modèle (test sur B) | Gagnants 1er choix | Logloss | Paris quand la cote PMU dépasse la nôtre (valeur ≥ 1,2 / 1,5 / 2) |
+|---|---|---|---|
+| Marché au départ | 33,9 % | 1,8630 | — |
+| Équation officielle (v2) | 34,2 % | 1,8593 | 38 paris, −7 % |
+| Marché du matin | 30,8 % | 1,9777 | — |
+| **Notre cote (arbres)** | **25,3 %** | 2,0843 | −20 % / −21 % / −19 % (9 246 / 4 733 / 1 580 paris) |
+| Notre cote (équation, 18 critères) | 25,2 % | 2,1087 | −23 % / −25 % / −31 % |
+| Notre cote + marché au départ (Benter) | 34,1 % | 1,8629 | poids de notre cote −0,11 : n'ajoute rien |
+| Notre cote + marché du matin (Benter) | 30,9 % | 1,9632 | poids de notre cote +0,27 : ajoute un peu d'information au marché du matin |
+
+Conclusion : sans les cotes, on perd près de 9 points de gagnants ; jouer quand la cote du PMU est plus haute que la nôtre perd 19 à 31 %. La cote du PMU (pari mutuel : répartition de l'argent des parieurs, pas de bookmaker) contient plus d'information que nos critères. Nos critères n'aident qu'à compléter la cote du matin, ce que fait déjà l'équation du matin. **Aucun changement.**
