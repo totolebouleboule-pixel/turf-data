@@ -53,3 +53,25 @@ Méthode appliquée telle quelle (cote au départ, exposant du biais, Monte Carl
 | Mémorisation réglée sur A | 100 | 17 | 47 | 11 | −30,2 € |
 
 Les modèles réglés sur A trouvent 100 % des gagnants de A, mais font moins bien que la méthode actuelle sur B (11 et 17 gagnants contre 24 ; logloss 5,3 et 5,9 contre 2,1). L'écart de gain de la mémorisation sur B (−30,2 € contre −33,0 €) vient du hasard : elle a trouvé moins de gagnants, mais un outsider bien payé. Conclusion : sur-apprentissage confirmé, méthode actuelle conservée.
+
+## 03/12/2026 — grand test : 2 ans d'apprentissage, test sur la dernière semaine, 12 semaines et 12 mois
+
+Apprentissage : 22 950 courses (02/12/2024 → 24/11/2026). Test : 256 courses (25/11 → 01/12/2026), jamais vues.
+
+| Méthode | Gagnants (apprentissage) | Gagnants (dernière semaine) | Placés (dernière semaine) |
+|---|---|---|---|
+| Cote au départ corrigée (méthode actuelle) | 34,6 % | 27,3 % | 56,2 % |
+| Cote du matin corrigée | 31,3 % | 27,3 % | 56,6 % |
+| Arbres régularisés (cote au départ + critères) | 39,8 % | **27,7 %** | 53,1 % |
+| Arbres très complexes (visent 100 %) | **100 %** | 25,0 % | 47,7 % |
+| Mémorisation (1 voisin) | **100 %** | 24,2 % | 47,7 % |
+
+**12 semaines glissantes** (ré-entraînement chaque semaine) :
+- Modèle du matin (arbres régularisés) : 30,0 % de gagnants contre 29,4 % pour la cote du matin ; logloss 1,993 contre 2,021 ; il fait mieux que la cote du matin **11 semaines sur 12**. C'est un gain réel mais modeste.
+- Modèle au départ : 33,3 % contre 33,3 % ; logloss 1,897 contre 1,905 (10 semaines sur 12).
+
+**12 mois glissants** (ré-entraînement chaque mois), paris « valeur » au départ : seuil 1,2 et cote ≤ 20 : 527 paris, −17,4 % ; seuil 1,2 et cote ≤ 10 : 175 paris, +7,1 % (+1,4 % sans le meilleur gain, 6 mois positifs sur 13 ; erreur statistique d'environ ±19 %, donc non significatif) ; trot seul : +3,7 % sur 234 paris (non significatif). Le +47 % observé sur 12 semaines était de la chance.
+
+**Schémas directeurs (importance, modèle du matin)** : cote du matin, de très loin ; puis rang de la cote du matin, classe (gains par course), âge relatif, taux du jockey, poids, taux de places en carrière, régularité, taux de l'entraîneur, nombre de partants, corde.
+
+**Conclusion** : plus de données ne rapproche pas de 100 % sur les courses futures ; le plafond se situe autour de 30 à 35 % de gagnants pour le premier choix. Les données servent à affiner légèrement les probabilités (modèle du matin), pas à prédire avec certitude. Piste à suivre dans le journal : trot, valeur ≥ 1,2, cote au départ ≤ 10.
