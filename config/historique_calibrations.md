@@ -172,3 +172,28 @@ Logit conditionnel par course, P(i) = exp(U_i) / Σ exp(U_j). 26 critères sens�
 - Paris valeur : toujours pas rentables. Avec l'équation du matin, ils perdent davantage (−19 % contre −4 % en test) : l'équation sert à classer et à fournir les probabilités, pas à chercher la valeur.
 
 **Changement** : section `modele_optimal` ajoutée à `config/reglages.json` (coefficients des deux équations) et script `scripts/probas_course.py` pour une course en direct. Filtre, contrôle avant départ et valeur inchangés.
+
+## 03/12/2026 (nuit) — exploration de toutes les pistes mathématiques (« triche contrôlée »)
+
+Scripts : `scripts/exploration_pistes.py` (172 hypothèses, résultats dans `journal/tests/exploration_pistes_tests_2026-12-03.csv`), `scripts/exploration_integration.py`, `scripts/exploration_hypothese_nulle.py`. Recherche libre sur A (déc. 2024 → mai 2026, 18 mois, résultats connus), jugement sur B (juin → déc. 2026). Correction de Bonferroni : |z| ≥ 3,62 sur A, puis confirmation sur B.
+
+| Piste | Tests | Significatifs sur A | Confirmés sur B |
+|---|---|---|---|
+| Numérologie (numéro, pair, premier, Fibonacci, numéro = course / jour / mois) | 23 | 0 | 0 |
+| Séries (favori après 1, 2, 3 défaites ou victoires) | 6 | 0 | 0 |
+| Calendrier (jour, mois, numéro de course) | 28 | 0 | 0 |
+| Chaînes de Markov (dernière et deux dernières courses) | 66 | 0 | 0 |
+| Entropie, information matin → départ (Kullback-Leibler), écart des 2 premiers | 25 | 0 | 0 |
+| Graphe des confrontations (Elo) | 8 | 0 | 0 |
+| Profils de courses (k-moyennes) | 16 | 0 | 0 |
+
+- **Numéros** : contre le hasard pur, le n°1 gagne 22 % de plus en plat (numérotation par le poids, donc par la valeur) et 26 % de moins en trot ; contre le marché, aucun écart. Le public connaît déjà cette logique.
+- **Loi de Benford** : les cotes la suivent (30 % commencent par 1) ; description, aucune prédiction.
+- **Fourier, autocorrélation, Hurst** : aucun cycle (cycle le plus fort 5,2 jours sur A, p = 0,72 ; 3,5 jours sur B, p = 0,06, non répété), exposant de Hurst égal à celui d'une série mélangée : aucune mémoire. Une série de défaites des favoris n'annonce rien (erreur du joueur).
+- **Biais du public (pistes en observation, sous le seuil corrigé)** : il surréagit au passé récent visible. En plat, un cheval placé 2e-3e deux fois de suite gagne 10 % puis 21 % de moins que sa cote ; en trot, un cheval disqualifié à sa dernière course gagne 10 % puis 23 % de plus. Cohérent avec le coefficient négatif de la régularité. Ajoutés à l'équation : +0,0010 nat seulement, et sur un test contaminé (pistes repérées en regardant B).
+- **Recherche massive de règles** (20 000 règles tirées au hasard, 9 855 distinctes) : meilleure règle +64 % sur A → −63 % sur B ; top 1 % : +13,8 % → −26,5 %. 25 règles positives sur A et sur B, alors qu'un monde **sans aucun avantage** (gagnants simulés selon les cotes) en produit 40 en moyenne (22 à 62) : aucune règle réelle. Hippodrome × tranche de cote : 15 meilleures poches +6,8 % → −25,9 %.
+- **Courses étrangères** : la variation de la cote dans le pot du PMU ne crée pas de valeur en moyenne (rendement −7 % à −58 %). L'écart avec le marché local reste à tester avec `journal/cotes_sources.csv`.
+- **Théorie de l'information (Kelly, 1956)** : le taux de croissance d'un parieur vaut au mieux log R + avantage d'information. Avec R = 0,845 (taux de retour médian), il faut un avantage d'au moins **0,168 nat par course**. Le marché contient 0,507 nat d'information par course (hasard 2,367 → marché 1,860). Meilleure équation : +0,0024 nat, soit environ 1,4 % du seuil, 2 % avec les pistes en observation.
+- **Simulations de bankroll** (1 pari par jour) : en bénéfice après 30 jours 26 % (très sûr), 29 % (filtre + contrôle), 44 % (argent tardif) ; après un an 0,8 %, 4,9 %, 35 % (forte variance, médiane −17,6 unités). Martingale sur le filtre + contrôle, bankroll 100 : ruine 94,6 % en un an.
+
+**Changement** : aucun paramètre modifié. Pistes à re-tester **uniquement sur des courses postérieures au 01/12/2026** : surréaction au passé (trot dernière course D, plat deux places 2e-3e), écart entre pot PMU et marché local sur les courses étrangères, écart entre pot national et pot internet.
