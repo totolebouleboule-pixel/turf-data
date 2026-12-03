@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-filtre2",
+  "version": "2026-12-03-filtre3",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -94,7 +94,25 @@
       "effet_mesure": "filtre + aucun mouvement anormal : le favori gagne 53,3 % des courses sur les deux périodes testées (déc. 2024 -> mai 2026 : 1 138 courses ; juin -> déc. 2026 : 435 courses), rendement -9,3 % puis -7,6 % (contre -12 à -14 % sur toutes les courses). Meilleur résultat obtenu, mais toujours négatif.",
       "signal_fort": "un favori du matin dont la cote monte de plus de 40 % ne gagne que 21 % des courses (contre 31 %) : ne jamais le jouer",
       "argent_tardif": "le cheval dont la cote chute de plus de 50 % gagne environ 19 % et rapporte -4,9 % puis -0,4 % : proche de l'équilibre, pas rentable"
-    }
+    },
+    "niveau_tres_sur": {
+      "regle": "favori du matin à au moins 50 % de probabilité, 12 partants ou moins, hors handicap, cote du favori qui ne monte pas de plus de 10 % avant le départ",
+      "proba_favori_matin_min": 0.5,
+      "partants_max": 12,
+      "exclure_handicap": true,
+      "favori_derive_max": 0.1,
+      "effet_mesure": "favori gagnant 68,0 % (déc. 2024 -> mai 2026, 441 courses) puis 62,6 % (juin -> déc. 2026, 155 courses) ; rendement -2,9 % puis -8,7 %. Environ 1 course par jour.",
+      "usage": "signaler ces courses en priorité (« ✅ très sûr ») dans les paris du jour"
+    },
+    "grille_testee": "2 193 variantes testées (probabilité du favori, partants, discipline, France, handicap, mouvements de cotes). Les meilleures sur déc. 2024 -> mai 2026 (environ -1 %) tombent à environ -10 % sur juin -> déc. 2026 : sur-apprentissage. Le filtre de base reste le plus stable (-9,8 % puis -8,0 %, 53 % de gagnants sur les deux périodes)."
   },
-  "ensemble_modeles": "moyenne des modèles raisonnables : 30,1 % de gagnants sur la dernière semaine contre 27,3 % pour la cote, mais 31,2 % contre 33,1 % sur les 3 semaines précédentes, et une moins bonne logloss que la cote dans les deux cas : pas d'amélioration fiable, non retenue"
+  "ensemble_modeles": "moyenne des modèles raisonnables : 30,1 % de gagnants sur la dernière semaine contre 27,3 % pour la cote, mais 31,2 % contre 33,1 % sur les 3 semaines précédentes, et une moins bonne logloss que la cote dans les deux cas : pas d'amélioration fiable, non retenue",
+  "opportunite_hors_filtre": {
+    "regle": "un seul pari hors filtre par jour au maximum, seulement si TOUTES les conditions sont réunies : (1) valeur estimée >= 1,30 avec le modèle du matin, (2) cote du matin <= 10, (3) juste avant le départ, la cote de ce cheval a baissé d'au moins 30 % (l'argent confirme), (4) mise réduite à la moitié de la mise normale",
+    "valeur_min": 1.3,
+    "cote_matin_max": 10,
+    "baisse_cote_confirmation": -0.3,
+    "fraction_mise": 0.5,
+    "repere_mesure": "chevaux dont la cote chute de plus de 50 % avec une cote finale <= 10 : 21 % de gagnants, rendement -8,3 % (déc. 2024 -> mai 2026) puis -0,2 % (juin -> déc. 2026). C'est le signal le plus proche de l'équilibre, mais il n'est pas prouvé rentable : le présenter comme un pari spéculatif."
+  }
 }

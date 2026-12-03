@@ -122,3 +122,10 @@ Mesuré sur deux périodes séparées (A : déc. 2024 → mai 2026, 17 016 cours
 | **Filtre + aucun mouvement anormal** | **53,3 % / 53,1 %** | **−9,3 % / −7,6 %** |
 
 Un cheval dont la cote chute de plus de 50 % (argent tardif) gagne 18,8 % / 19,7 % des courses et rapporte −4,9 % / −0,4 % : proche de l'équilibre, sans être rentable. Le contrôle avant le départ est ajouté au filtre. Ces mouvements ne prouvent aucune tricherie : ils ont souvent des causes légitimes (non-partant, changement de jockey, piste, information d'écurie).
+
+## 03/12/2026 — affinage du filtre (2 193 variantes) et opportunités hors filtre
+
+- Les meilleures variantes sur la période A (déc. 2024 → mai 2026, trot attelé, favori ≥ 30 %…) donnaient environ −1 % ; sur la période B (juin → déc. 2026), elles tombent à environ −10 % : sur-apprentissage.
+- Le filtre de base reste le plus stable : 52,9 % puis 53,1 % de gagnants, rendement −9,8 % puis −8,0 %.
+- Ajout d'un niveau « très sûr » (favori du matin ≥ 50 %, 12 partants ou moins, hors handicap, favori qui ne dérive pas de plus de 10 %) : 68,0 % puis 62,6 % de gagnants, rendement −2,9 % puis −8,7 %.
+- Opportunités hors filtre (argent tardif) : cote qui chute de plus de 50 % avec une cote finale ≤ 10 : 21 % de gagnants, rendement −8,3 % puis −0,2 % ; aucune variante positive sur les deux périodes. Règle « hors filtre » ajoutée avec de strictes conditions et une mise réduite de moitié.
