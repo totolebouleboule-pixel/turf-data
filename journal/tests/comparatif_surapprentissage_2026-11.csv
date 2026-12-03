@@ -1,0 +1,7 @@
+echantillon,méthode,gagnants,placés,couplés,gain 1 € gagnant,logloss
+A,Méthode actuelle (cote corrigée),28,66,13,-16.7,2.127
+B,Méthode actuelle (cote corrigée),24,58,14,-33.0,2.07
+A,Réglée sur A : arbres de décision,100,100,6,1030.4,0.0
+B,Réglée sur A : arbres de décision,11,39,4,-56.6,5.26
+A,Réglée sur A : mémorisation (1 voisin),100,100,25,1030.4,0.001
+B,Réglée sur A : mémorisation (1 voisin),17,47,11,-30.2,5.874

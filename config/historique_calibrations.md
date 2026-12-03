@@ -41,3 +41,15 @@ Méthode appliquée telle quelle (cote au départ, exposant du biais, Monte Carl
 - 1 € gagnant sur chaque premier choix : −16,7 € pour 100 € misés.
 - Écarts compatibles avec le hasard : l'écart type est d'environ ±4,7 gagnants sur 100 courses. **Aucun réglage modifié.**
 - **Démonstration du sur-apprentissage** : un modèle à 119 paramètres réglé sur ces courses trouve 64 % des gagnants sur elles, mais seulement 16 % sur 1 000 autres courses de novembre, contre 32 % pour la méthode actuelle. Ne jamais régler la méthode pour « coller » à un petit échantillon de courses connues.
+
+## 03/12/2026 — essai de réglage « 100 % juste » et comparaison sur 100 autres courses
+
+Échantillon A : les 100 courses du test de contrôle. Échantillon B : 100 autres courses de novembre 2026, tirées au hasard. Deux modèles ont été réglés pour mémoriser A : des arbres de décision profonds et une mémorisation par plus proche voisin.
+
+| Méthode | Gagnants A | Gagnants B | Placés B | Couplés B | 1 € gagnant sur B |
+|---|---|---|---|---|---|
+| Méthode actuelle (cote corrigée) | 28 | **24** | **58** | **14** | −33,0 € |
+| Arbres réglés sur A | 100 | 11 | 39 | 4 | −56,6 € |
+| Mémorisation réglée sur A | 100 | 17 | 47 | 11 | −30,2 € |
+
+Les modèles réglés sur A trouvent 100 % des gagnants de A, mais font moins bien que la méthode actuelle sur B (11 et 17 gagnants contre 24 ; logloss 5,3 et 5,9 contre 2,1). L'écart de gain de la mémorisation sur B (−30,2 € contre −33,0 €) vient du hasard : elle a trouvé moins de gagnants, mais un outsider bien payé. Conclusion : sur-apprentissage confirmé, méthode actuelle conservée.
