@@ -32,6 +32,8 @@ COLONNES = [
     "num", "nom", "age", "sexe", "statut", "poids_kg", "place_corde",
     "jockey", "entraineur", "musique", "nb_courses", "nb_victoires", "nb_places",
     "gains_carriere", "cote_reference", "cote_direct", "place_arrivee",
+    # depuis le 03/12/2026 : aléas humains connus avant la course, et incident en course
+    "driver_change", "avis_entraineur", "deferre", "oeilleres", "incident",
 ]
 
 
@@ -113,6 +115,8 @@ def traiter_jour(jour, writer):
                     "cote_reference": g(p, "dernierRapportReference", "rapport"),
                     "cote_direct": g(p, "dernierRapportDirect", "rapport"),
                     "place_arrivee": arrivee.get(num, p.get("ordreArrivee", "")),
+                    "driver_change": p.get("driverChange", ""), "avis_entraineur": p.get("avisEntraineur", ""),
+                    "deferre": p.get("deferre", ""), "oeilleres": p.get("oeilleres", ""), "incident": p.get("incident", ""),
                 })
                 n += 1
     return n

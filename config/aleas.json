@@ -1,0 +1,55 @@
+{
+ "variables": [
+  "nb_D_5",
+  "derniere_D",
+  "nb_arret_chute_5",
+  "nb_0_5",
+  "inedit",
+  "peu_experience",
+  "log_p",
+  "log_partants",
+  "d_ATTELE",
+  "d_MONTE",
+  "d_PLAT",
+  "d_HAIE",
+  "d_STEEPLECHASE",
+  "d_CROSS",
+  "nb_D_5_x_ATTELE",
+  "log_p_x_ATTELE",
+  "nb_D_5_x_MONTE",
+  "log_p_x_MONTE"
+ ],
+ "coefficients": [
+  0.18827,
+  0.12787,
+  0.21924,
+  -0.03,
+  0.51879,
+  0.52909,
+  -0.45562,
+  0.6533,
+  0.56691,
+  0.8642,
+  -4.33113,
+  -0.51366,
+  -0.32653,
+  -0.23018,
+  0.19002,
+  0.44372,
+  0.04565,
+  0.36288
+ ],
+ "constante": -4.014610123855445,
+ "taux_non_classes_par_discipline": {
+  "ATTELE": 0.2018,
+  "CROSS": 0.1846,
+  "HAIE": 0.2059,
+  "MONTE": 0.2834,
+  "PLAT": 0.0055,
+  "STEEPLECHASE": 0.1899
+ },
+ "test_B_logloss": {
+  "taux_moyen": 0.3284,
+  "modele": 0.3165
+ }
+}

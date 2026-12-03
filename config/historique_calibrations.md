@@ -212,3 +212,21 @@ Scripts : `scripts/composite.py` (bibliothèque commune), `scripts/modele_compos
 - Version honnête : égale à l'équation (même logloss, 5 mois sur 7 très légèrement meilleurs, écarts ≤ 0,0014). Non adoptée : le test ne s'améliore pas.
 - Version triche : son avantage apparent sur B vient de ce qu'elle a vu B. Pistes au poids le plus fort : PLAT dernière course arrêté-tombé (+0,27), OBSTACLE dernière non classé (+0,26), TROT D puis D ou M (+0,10 à +0,11), cheval dont la cote baisse le plus (+0,08 à +0,09) ; outsiders des courses à favori net (−0,14), PLAT deux places 2e-3e (−0,11), n°13 (−0,10), favori de la course n°7 (−0,08).
 - **Changement** : aucun dans `config/reglages.json`. Modèle composite disponible à titre expérimental, jugé chaque dimanche sur les courses futures (au moins 2 000 avant toute adoption). Le jugement suppose que la routine du matin alimente `data/quotidien/` (dossier encore absent au 03/12/2026).
+
+## 03/12/2026 (nuit) — Monte Carlo avec aléas humains
+
+Scripts : `scripts/aleas.py` (modèle et simulation), `scripts/test_mc_aleas.py` (test), `scripts/mc_course.py` (course en direct) ; modèle : `config/aleas.json`.
+
+- **Aléas mesurés** (cheval partant non classé : disqualifié, tombé, arrêté) : trot attelé 22,4 %, trot monté 28,3 %, haies 19,1 %, steeple 17,5 %, cross 18 %, plat 0,5 % (courses françaises).
+- **Risque par cheval** (régression logistique apprise sur A) : + par disqualification et par arrêt ou chute dans les 5 dernières courses (au trot attelé, chaque D compte double), + cheval inédit ou peu expérimenté, + grand nombre de partants ; au trot attelé, le risque ne dépend presque pas de la cote. Test sur B : logloss 0,3284 (taux moyen par discipline) → 0,3165, bien calibré (30 % prévus → 30 % réels environ).
+- **Monte Carlo avec aléas** (incidents tirés d'abord, puis course ; probabilités de victoire inchangées) contre Monte Carlo simple, sur les 4 015 courses de trot et d'obstacles de B :
+
+| | Placé | Couplé | Trio |
+|---|---|---|---|
+| Trot (3 458 courses) | 0,4684 → **0,4661** (± 0,0008) | 3,1795 → 3,1772 (± 0,0042) | 4,2909 → **4,2664** (± 0,0089) |
+| Obstacles (557 courses) | 0,5203 → 0,5200 | 2,9181 → 2,9180 | 3,6478 → 3,6412 (± 0,0088) |
+
+  Au trot, le placé et le trio sont nettement mieux prévus (trio : probabilité du vrai trio en moyenne 2,5 % plus élevée). Sans effet en obstacles et en plat. Ajouter en plus une incertitude sur nos probabilités (Dirichlet 100) n'apporte rien et dégrade le couplé (échantillon de 700 courses) : non retenu.
+- **Non modélisé** : changement de driver ou de jockey, avis de l'entraîneur, ferrure (absents de l'historique) ; signalés en direct et désormais enregistrés par `scripts/telecharger_historique_pmu.py` (colonnes driver_change, avis_entraineur, deferre, oeilleres, incident) pour être calibrés quand il y aura assez de courses. Aucune donnée ne permet de mesurer une course truquée : le contrôle des mouvements de cotes anormaux reste la protection.
+
+**Changement** : Monte Carlo avec aléas adopté pour le placé, le couplé, le trio et le multi (`config/reglages.json`, section `monte_carlo_aleas`). Probabilités de victoire inchangées.

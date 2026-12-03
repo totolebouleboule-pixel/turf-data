@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-equation1",
+  "version": "2026-12-03-aleas1",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -169,5 +169,13 @@
     },
     "hasard": "bagging (25 ré-échantillonnages) : aucun gain mesurable ; mélange avec 40 % d'arbres régularisés au départ : 34,3 % de gagnants en test, gain trop faible pour justifier la complexité. Le hasard utile reste le Monte Carlo (placé, couplé, trio, multi) avec incertitude.",
     "usage": "probabilités de victoire = équation du départ si la cote au départ est connue, sinon équation du matin ; puis Monte Carlo. Filtre, contrôle avant départ et valeur restent calculés comme avant."
+  },
+  "monte_carlo_aleas": {
+    "regle": "Monte Carlo par-dessus l'équation : chaque cheval peut d'abord ne pas être classé (disqualification, chute, arrêt) avec la probabilité de config/aleas.json, puis les autres courent ; performances recalées pour garder les probabilités de victoire de l'équation. Script : scripts/mc_course.py JJMMAAAA R? C?",
+    "taux_non_classes": "trot attelé ≈ 22 %, trot monté ≈ 28 %, obstacles ≈ 18-19 %, plat ≈ 0,5 % (courses françaises)",
+    "risque_cheval": "augmente avec les disqualifications (D) et les arrêts ou chutes dans les 5 dernières courses, l'inexpérience et le nombre de partants ; au trot attelé, il ne dépend presque pas de la cote (le favori est disqualifié aussi souvent que les autres)",
+    "test_B": "4 015 courses de trot et d'obstacles (juin -> déc. 2026), jamais vues : trot placé 0,4684 -> 0,4661 (± 0,0008), trio 4,2909 -> 4,2664 (± 0,0089), couplé 3,1795 -> 3,1772 (non significatif) ; obstacles : sans effet ; plat : sans effet (aléas presque nuls)",
+    "incertitude_supplementaire": "testée (Dirichlet 100) : n'améliore rien, dégrade le couplé : non retenue",
+    "non_modelise": "changement de driver ou de jockey, avis de l'entraîneur, ferrure : absents de l'historique, signalés en direct et enregistrés par le téléchargement depuis le 03/12/2026 pour être calibrés plus tard. Aucune donnée ne permet de mesurer une « course truquée » : le contrôle des mouvements de cotes anormaux reste la protection."
   }
 }
