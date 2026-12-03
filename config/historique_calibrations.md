@@ -84,3 +84,13 @@ Apprentissage : 22 950 courses (02/12/2024 → 24/11/2026). Test : 256 courses (
 | Déc. 2025 → mai 2026 | 56 | 8 | +15,5 % (−2,3 % sans le meilleur gain) | −44 % à +81 % | 64 % |
 
 Environ 5 paris par mois : beaucoup trop peu pour conclure. Piste maintenue en observation, à suivre « sur le papier » dans le journal, sans argent réel, jusqu'à au moins 200 paris.
+
+## 03/12/2026 — recherche de modèle (18 variantes) avec l'historique de chaque cheval
+
+Nouvelles variables : cote et place aux deux courses précédentes, jours de repos, changement de distance, de jockey ou d'hippodrome, tendance du cheval à faire mieux que sa cote, réussite du duo jockey-entraîneur, mouvement de cote à la course précédente. Choix du modèle sur 3 semaines de validation (04/11 → 24/11), jugement sur la dernière semaine (256 courses).
+
+- Meilleur choisi en validation : régression logistique (cote au départ + critères), 28,1 % de gagnants sur la dernière semaine, contre 27,3 % pour la cote seule.
+- Meilleur score sur la dernière semaine : la même avec l'historique du cheval, 28,5 %. Meilleur au matin : régression logistique, 28,1 %, rendement −5 %.
+- Arbres très complexes : 100 % sur l'apprentissage, 22 à 27 % sur la dernière semaine.
+- Les variables d'historique du cheval n'apportent rien de mesurable : le marché les intègre déjà.
+- Écart type sur 256 courses : environ ±2,8 points. Tous les modèles raisonnables se valent, entre 27 et 28,5 %.
