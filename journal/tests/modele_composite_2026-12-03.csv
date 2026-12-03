@@ -1,0 +1,9 @@
+jeu,modele,courses,gagnants_1er,rendement_1er,logloss,err_calib,paris_valeur,rendement_valeur
+A (apprentissage),Marché (cote au départ corrigée),18817,0.3447,-0.1,1.8834,0.002,0,-1.0
+A (apprentissage),Équation du départ (3 critères),18817,0.346,-0.0903,1.8807,0.0023,2,1.1
+A (apprentissage),Composite honnête (16 pistes choisies sur A),18817,0.3479,-0.0823,1.8792,0.0016,69,0.2319
+A (apprentissage),"Composite triche (32 pistes, appris sur tout)",18817,0.3465,-0.0852,1.8792,0.0019,34,0.1265
+B (6 derniers mois),Marché (cote au départ corrigée),6754,0.3394,-0.1197,1.863,0.0034,0,-1.0
+B (6 derniers mois),Équation du départ (3 critères),6754,0.3417,-0.1024,1.8603,0.0026,4,0.225
+B (6 derniers mois),Composite honnête (16 pistes choisies sur A),6754,0.342,-0.0997,1.8603,0.0024,34,0.2706
+B (6 derniers mois),"Composite triche (32 pistes, appris sur tout)",6754,0.3405,-0.1038,1.8565,0.0023,23,0.8609

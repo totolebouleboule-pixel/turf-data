@@ -197,3 +197,18 @@ Scripts : `scripts/exploration_pistes.py` (172 hypothèses, résultats dans `jou
 - **Simulations de bankroll** (1 pari par jour) : en bénéfice après 30 jours 26 % (très sûr), 29 % (filtre + contrôle), 44 % (argent tardif) ; après un an 0,8 %, 4,9 %, 35 % (forte variance, médiane −17,6 unités). Martingale sur le filtre + contrôle, bankroll 100 : ruine 94,6 % en un an.
 
 **Changement** : aucun paramètre modifié. Pistes à re-tester **uniquement sur des courses postérieures au 01/12/2026** : surréaction au passé (trot dernière course D, plat deux places 2e-3e), écart entre pot PMU et marché local sur les courses étrangères, écart entre pot national et pot internet.
+
+## 03/12/2026 (nuit) — modèle composite expérimental (« ce qui fonctionne dans chaque piste »)
+
+Scripts : `scripts/composite.py` (bibliothèque commune), `scripts/modele_composite.py` (apprentissage), `scripts/probas_composite.py` (course en direct), `scripts/evaluer_composite.py` (jugement sur les courses futures). Paramètres : `config/modele_composite.json`, classements Elo : `config/composite_elo.csv.gz`. Base : équation du départ (cote, régularité, mouvement de cote) + indicateurs des pistes avec |z| ≥ 2.
+
+| | Gagnants 1er choix (B) | Rendement du 1er choix (B) | Logloss (B) | Paris valeur (B) |
+|---|---|---|---|---|
+| Marché | 33,9 % | −12,0 % | 1,8630 | 0 |
+| Équation du départ | 34,2 % | −10,2 % | 1,8603 | 4 (+22 %) |
+| **Composite honnête** (16 pistes choisies sur A) | 34,2 % | −10,0 % | **1,8603** | 34 (+27 %, ±50 % d'erreur) |
+| Composite triche (32 pistes choisies et apprises sur tout) | 34,1 % | −10,4 % | 1,8565 (flatteur : B déjà vu) | 23 (+86 %, idem) |
+
+- Version honnête : égale à l'équation (même logloss, 5 mois sur 7 très légèrement meilleurs, écarts ≤ 0,0014). Non adoptée : le test ne s'améliore pas.
+- Version triche : son avantage apparent sur B vient de ce qu'elle a vu B. Pistes au poids le plus fort : PLAT dernière course arrêté-tombé (+0,27), OBSTACLE dernière non classé (+0,26), TROT D puis D ou M (+0,10 à +0,11), cheval dont la cote baisse le plus (+0,08 à +0,09) ; outsiders des courses à favori net (−0,14), PLAT deux places 2e-3e (−0,11), n°13 (−0,10), favori de la course n°7 (−0,08).
+- **Changement** : aucun dans `config/reglages.json`. Modèle composite disponible à titre expérimental, jugé chaque dimanche sur les courses futures (au moins 2 000 avant toute adoption). Le jugement suppose que la routine du matin alimente `data/quotidien/` (dossier encore absent au 03/12/2026).
