@@ -230,3 +230,28 @@ Scripts : `scripts/aleas.py` (modèle et simulation), `scripts/test_mc_aleas.py`
 - **Non modélisé** : changement de driver ou de jockey, avis de l'entraîneur, ferrure (absents de l'historique) ; signalés en direct et désormais enregistrés par `scripts/telecharger_historique_pmu.py` (colonnes driver_change, avis_entraineur, deferre, oeilleres, incident) pour être calibrés quand il y aura assez de courses. Aucune donnée ne permet de mesurer une course truquée : le contrôle des mouvements de cotes anormaux reste la protection.
 
 **Changement** : Monte Carlo avec aléas adopté pour le placé, le couplé, le trio et le multi (`config/reglages.json`, section `monte_carlo_aleas`). Probabilités de victoire inchangées.
+
+## 03/12/2026 (nuit) — du modèle complexe « 100 % » à un modèle cohérent, test sur 6 mois masqués
+
+Script : `scripts/simplification_modele_complexe.py` (résultats : `journal/tests/simplification_test_final_2026-12-03.csv`, logique extraite : `journal/tests/simplification_logique_2026-12-03.json`). Apprentissage déc. 2024 → fév. 2026 (A1), choix des simplifications sur mars → mai 2026 (A2), résultats de juin → déc. 2026 (B) masqués jusqu'au test final.
+
+**Chemin de simplification (départ)** : arbres très complexes 100 % sur A1 → 32,6 % sur A2 (logloss 3,49) ; puis 96 % → 33,3 % ; 42 % → 34,8 % ; 36 % → 34,9 % ; le plus simple (7 feuilles) 35,1 % → **35,2 %** (logloss 1,8509). Plus le modèle « apprend par cœur », moins il prévoit.
+
+**Logique extraite** (importance sur A2) :
+- au départ : la cote au départ écrase tout ; puis la cote relative au lot, la régularité (sens négatif : le public surestime les chevaux réguliers), le mouvement de cote (une cote qui monte = moins de chances, même au-delà de la cote finale), la cote du matin, la classe (gains par course), la corde, la forme ;
+- le matin : la cote du matin, son rang, la classe, l'âge (plus jeune = mieux), le jockey, l'entraîneur, la forme, la dernière victoire.
+
+**Test final sur B (6 754 courses, résultats masqués jusqu'ici)**
+
+| Contexte | Modèle | Gagnants 1er choix | Logloss | Mois meilleurs que l'actuel |
+|---|---|---|---|---|
+| Départ | Modèle complexe 100 % (100 % sur ses propres courses) | 31,5 % | 3,1957 | — |
+| Départ | Marché | 33,9 % | 1,8630 | — |
+| Départ | Équation actuelle (v1, 3 critères) | 34,2 % | 1,8603 | — |
+| Départ | Arbres simplifiés (43 critères) | 34,1 % | 1,8604 | 5 / 7 |
+| Départ | **Nouvelle équation (cote + 6 critères à morceaux)** | **34,2 %** | **1,8593** | **6 / 7** |
+| Matin | Équation actuelle (5 critères) | 31,2 % | 1,9607 | — |
+| Matin | **Arbres simplifiés (38 critères)** | 31,1 % | **1,9505** | **6 / 7** |
+| Matin | Nouvelle équation (cote + 4 critères) | 31,0 % | 1,9600 | 4 / 7 |
+
+**Changements** : au départ, la nouvelle équation remplace la v1 pour les probabilités (`modele_optimal.depart_v2`, `scripts/equation_depart_v2.py`, utilisée par `scripts/probas_course.py` et donc par le Monte Carlo avec aléas) : test amélioré (logloss −0,0010, calibration 0,0019 contre 0,0026, 6 mois sur 7). Le matin, les arbres simplifiés prévoient nettement mieux les probabilités (−0,010) mais pas plus de gagnants : non branchés pour l'instant (choix laissé à l'utilisateur). Rendement toujours négatif pour tous les modèles (1er choix : −10 % au départ).

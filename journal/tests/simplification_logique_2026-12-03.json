@@ -1,0 +1,604 @@
+{
+ "depart": {
+  "chemin": [
+   {
+    "contexte": "depart",
+    "modele": "C0 très complexe (vise 100 %)",
+    "gagnants_A1": 1.0,
+    "logloss_A1": 0.0035,
+    "gagnants_A2": 0.3258,
+    "logloss_A2": 3.4895
+   },
+   {
+    "contexte": "depart",
+    "modele": "C1",
+    "gagnants_A1": 0.9628,
+    "logloss_A1": 0.6435,
+    "gagnants_A2": 0.3332,
+    "logloss_A2": 1.9803
+   },
+   {
+    "contexte": "depart",
+    "modele": "C2",
+    "gagnants_A1": 0.4171,
+    "logloss_A1": 1.6399,
+    "gagnants_A2": 0.348,
+    "logloss_A2": 1.8636
+   },
+   {
+    "contexte": "depart",
+    "modele": "C3",
+    "gagnants_A1": 0.3637,
+    "logloss_A1": 1.8032,
+    "gagnants_A2": 0.349,
+    "logloss_A2": 1.8543
+   },
+   {
+    "contexte": "depart",
+    "modele": "C4",
+    "gagnants_A1": 0.3508,
+    "logloss_A1": 1.8558,
+    "gagnants_A2": 0.3523,
+    "logloss_A2": 1.8509
+   },
+   {
+    "contexte": "depart",
+    "modele": "C5 = C3 + cohérence",
+    "gagnants_A1": 0.3599,
+    "logloss_A1": 1.8171,
+    "gagnants_A2": 0.3496,
+    "logloss_A2": 1.854
+   },
+   {
+    "contexte": "depart",
+    "modele": "C6 = C5 élagué (17 critères)",
+    "gagnants_A1": 0.3552,
+    "logloss_A1": 1.8279,
+    "gagnants_A2": 0.3514,
+    "logloss_A2": 1.8558
+   }
+  ],
+  "choisi": "C4",
+  "criteres_gardes": [
+   "lp",
+   "lpr",
+   "drift_l",
+   "form_decay",
+   "reg",
+   "form_long",
+   "car_win",
+   "car_place",
+   "lg_gains",
+   "jock_rate",
+   "ent_rate",
+   "n_mus",
+   "age",
+   "log_repos",
+   "draw_rel",
+   "rel_weight",
+   "lp_r",
+   "lpr_r",
+   "drift_l_r",
+   "form_decay_r",
+   "reg_r",
+   "form_long_r",
+   "car_win_r",
+   "car_place_r",
+   "lg_gains_r",
+   "jock_rate_r",
+   "ent_rate_r",
+   "n_mus_r",
+   "age_r",
+   "log_repos_r",
+   "draw_rel_r",
+   "rel_weight_r",
+   "mkt_rank",
+   "ref_rank",
+   "last_top3",
+   "last_win",
+   "inconnu_base",
+   "n",
+   "is_plat",
+   "is_trot",
+   "ldist",
+   "etranger",
+   "handicap"
+  ],
+  "importance": {
+   "lp": 0.9243,
+   "lp_r": 0.0094,
+   "reg_r": 0.0032,
+   "drift_l": 0.0024,
+   "lpr": 0.0022,
+   "lpr_r": 0.0021,
+   "lg_gains_r": 0.0018,
+   "ref_rank": 0.0017,
+   "draw_rel": 0.0013,
+   "form_decay_r": 0.001,
+   "form_decay": 0.0008,
+   "drift_l_r": 0.0008,
+   "rel_weight": 0.0007,
+   "car_win": 0.0006,
+   "n_mus_r": 0.0006,
+   "ent_rate_r": 0.0005,
+   "car_place_r": 0.0005,
+   "lg_gains": 0.0002,
+   "form_long": 0.0002,
+   "jock_rate_r": 0.0002,
+   "last_win": 0.0002,
+   "jock_rate": 0.0002,
+   "car_place": 0.0001,
+   "draw_rel_r": 0.0001,
+   "n_mus": 0.0001,
+   "last_top3": 0.0001,
+   "reg": 0.0,
+   "etranger": 0.0,
+   "ldist": 0.0,
+   "handicap": 0.0,
+   "is_trot": 0.0,
+   "inconnu_base": 0.0,
+   "mkt_rank": 0.0,
+   "is_plat": 0.0,
+   "log_repos_r": -0.0001,
+   "age": -0.0001,
+   "rel_weight_r": -0.0001,
+   "car_win_r": -0.0002,
+   "age_r": -0.0005,
+   "form_long_r": -0.0005,
+   "log_repos": -0.0006,
+   "n": -0.0007,
+   "ent_rate": -0.0011
+  },
+  "formes": {
+   "lp": {
+    "importance": 0.9243,
+    "sens": "monte",
+    "grille": [
+     -5.247,
+     -4.228,
+     -3.208,
+     -2.189,
+     -1.169
+    ],
+    "proba": [
+     -2.6114,
+     -1.8265,
+     -0.9671,
+     0.1264,
+     1.3842
+    ]
+   },
+   "lp_r": {
+    "importance": 0.0094,
+    "sens": "monte",
+    "grille": [
+     -1.848,
+     -0.906,
+     0.036,
+     0.978,
+     1.921
+    ],
+    "proba": [
+     -1.2397,
+     -0.6372,
+     -0.6372,
+     -0.5924,
+     -0.5856
+    ]
+   },
+   "reg_r": {
+    "importance": 0.0032,
+    "sens": "descend",
+    "grille": [
+     -0.373,
+     -0.168,
+     0.037,
+     0.242,
+     0.447
+    ],
+    "proba": [
+     -0.7075,
+     -0.6439,
+     -0.7016,
+     -0.7299,
+     -0.7431
+    ]
+   },
+   "drift_l": {
+    "importance": 0.0024,
+    "sens": "descend",
+    "grille": [
+     -0.693,
+     -0.297,
+     0.099,
+     0.495,
+     0.891
+    ],
+    "proba": [
+     -0.6415,
+     -0.6402,
+     -0.6689,
+     -0.7411,
+     -0.8624
+    ]
+   },
+   "lpr": {
+    "importance": 0.0022,
+    "sens": "monte",
+    "grille": [
+     -4.775,
+     -3.894,
+     -3.013,
+     -2.132,
+     -1.251
+    ],
+    "proba": [
+     -1.0403,
+     -0.7065,
+     -0.6851,
+     -0.6672,
+     -0.6676
+    ]
+   },
+   "lpr_r": {
+    "importance": 0.0021,
+    "sens": "monte",
+    "grille": [
+     -1.517,
+     -0.728,
+     0.062,
+     0.852,
+     1.641
+    ],
+    "proba": [
+     -0.6915,
+     -0.6929,
+     -0.6874,
+     -0.6878,
+     -0.6632
+    ]
+   },
+   "lg_gains_r": {
+    "importance": 0.0018,
+    "sens": "monte",
+    "grille": [
+     -1.107,
+     -0.476,
+     0.155,
+     0.786,
+     1.417
+    ],
+    "proba": [
+     -0.8336,
+     -0.7039,
+     -0.6664,
+     -0.6717,
+     -0.6782
+    ]
+   },
+   "ref_rank": {
+    "importance": 0.0017,
+    "sens": "monte",
+    "grille": [
+     1.0,
+     4.25,
+     7.5,
+     10.75,
+     14.0
+    ],
+    "proba": [
+     -0.7278,
+     -0.7278,
+     -0.6992,
+     -0.7015,
+     -0.6881
+    ]
+   }
+  },
+  "equation_criteres": [
+   "reg",
+   "drift_l",
+   "lpr",
+   "lg_gains",
+   "draw_rel",
+   "form_decay"
+  ],
+  "mois_mieux_que_officielle::Nouveau modèle simplifié (C4, 43 critères)": "5/7",
+  "mois_mieux_que_officielle::Nouvelle équation (6 critères + cote)": "6/7"
+ },
+ "matin": {
+  "chemin": [
+   {
+    "contexte": "matin",
+    "modele": "C0 très complexe (vise 100 %)",
+    "gagnants_A1": 1.0,
+    "logloss_A1": 0.0039,
+    "gagnants_A2": 0.2907,
+    "logloss_A2": 3.4134
+   },
+   {
+    "contexte": "matin",
+    "modele": "C1",
+    "gagnants_A1": 0.9415,
+    "logloss_A1": 0.7255,
+    "gagnants_A2": 0.2978,
+    "logloss_A2": 2.0707
+   },
+   {
+    "contexte": "matin",
+    "modele": "C2",
+    "gagnants_A1": 0.3893,
+    "logloss_A1": 1.7315,
+    "gagnants_A2": 0.3132,
+    "logloss_A2": 1.9655
+   },
+   {
+    "contexte": "matin",
+    "modele": "C3",
+    "gagnants_A1": 0.3335,
+    "logloss_A1": 1.8927,
+    "gagnants_A2": 0.3132,
+    "logloss_A2": 1.9608
+   },
+   {
+    "contexte": "matin",
+    "modele": "C4",
+    "gagnants_A1": 0.3174,
+    "logloss_A1": 1.9444,
+    "gagnants_A2": 0.3181,
+    "logloss_A2": 1.9573
+   },
+   {
+    "contexte": "matin",
+    "modele": "C5 = C3 + cohérence",
+    "gagnants_A1": 0.333,
+    "logloss_A1": 1.9071,
+    "gagnants_A2": 0.3157,
+    "logloss_A2": 1.96
+   },
+   {
+    "contexte": "matin",
+    "modele": "C6 = C5 élagué (19 critères)",
+    "gagnants_A1": 0.3256,
+    "logloss_A1": 1.9206,
+    "gagnants_A2": 0.3209,
+    "logloss_A2": 1.9585
+   }
+  ],
+  "choisi": "C4",
+  "criteres_gardes": [
+   "lpr",
+   "form_decay",
+   "reg",
+   "form_long",
+   "car_win",
+   "car_place",
+   "lg_gains",
+   "jock_rate",
+   "ent_rate",
+   "n_mus",
+   "age",
+   "log_repos",
+   "draw_rel",
+   "rel_weight",
+   "lpr_r",
+   "form_decay_r",
+   "reg_r",
+   "form_long_r",
+   "car_win_r",
+   "car_place_r",
+   "lg_gains_r",
+   "jock_rate_r",
+   "ent_rate_r",
+   "n_mus_r",
+   "age_r",
+   "log_repos_r",
+   "draw_rel_r",
+   "rel_weight_r",
+   "ref_rank",
+   "last_top3",
+   "last_win",
+   "inconnu_base",
+   "n",
+   "is_plat",
+   "is_trot",
+   "ldist",
+   "etranger",
+   "handicap"
+  ],
+  "importance": {
+   "lpr": 0.4554,
+   "ref_rank": 0.0093,
+   "lpr_r": 0.0057,
+   "lg_gains_r": 0.0043,
+   "age_r": 0.002,
+   "jock_rate_r": 0.0016,
+   "ent_rate_r": 0.0013,
+   "lg_gains": 0.0012,
+   "jock_rate": 0.001,
+   "form_decay_r": 0.001,
+   "last_win": 0.0009,
+   "n_mus_r": 0.0009,
+   "draw_rel": 0.0007,
+   "age": 0.0006,
+   "reg": 0.0005,
+   "n": 0.0005,
+   "reg_r": 0.0004,
+   "form_long": 0.0003,
+   "n_mus": 0.0003,
+   "draw_rel_r": 0.0002,
+   "car_place_r": 0.0002,
+   "car_win": 0.0001,
+   "handicap": 0.0001,
+   "car_place": 0.0001,
+   "log_repos": 0.0001,
+   "form_long_r": 0.0001,
+   "form_decay": 0.0,
+   "is_plat": 0.0,
+   "etranger": 0.0,
+   "is_trot": 0.0,
+   "inconnu_base": 0.0,
+   "ldist": -0.0001,
+   "ent_rate": -0.0002,
+   "rel_weight_r": -0.0002,
+   "last_top3": -0.0002,
+   "log_repos_r": -0.0005,
+   "car_win_r": -0.0008,
+   "rel_weight": -0.0009
+  },
+  "formes": {
+   "lpr": {
+    "importance": 0.4554,
+    "sens": "monte",
+    "grille": [
+     -4.775,
+     -3.894,
+     -3.013,
+     -2.132,
+     -1.251
+    ],
+    "proba": [
+     -2.0566,
+     -1.4376,
+     -0.6977,
+     0.118,
+     0.9129
+    ]
+   },
+   "ref_rank": {
+    "importance": 0.0093,
+    "sens": "descend",
+    "grille": [
+     1.0,
+     4.25,
+     7.5,
+     10.75,
+     14.0
+    ],
+    "proba": [
+     -0.3039,
+     -0.4552,
+     -0.6175,
+     -0.8199,
+     -0.8183
+    ]
+   },
+   "lpr_r": {
+    "importance": 0.0057,
+    "sens": "monte",
+    "grille": [
+     -1.517,
+     -0.728,
+     0.062,
+     0.852,
+     1.641
+    ],
+    "proba": [
+     -0.8391,
+     -0.5225,
+     -0.4714,
+     -0.4626,
+     -0.4121
+    ]
+   },
+   "lg_gains_r": {
+    "importance": 0.0043,
+    "sens": "monte",
+    "grille": [
+     -1.107,
+     -0.476,
+     0.155,
+     0.786,
+     1.417
+    ],
+    "proba": [
+     -0.8269,
+     -0.6209,
+     -0.5005,
+     -0.4982,
+     -0.4486
+    ]
+   },
+   "age_r": {
+    "importance": 0.002,
+    "sens": "descend",
+    "grille": [
+     -1.529,
+     -0.701,
+     0.128,
+     0.957,
+     1.786
+    ],
+    "proba": [
+     -0.5007,
+     -0.5071,
+     -0.5448,
+     -0.6195,
+     -0.7612
+    ]
+   },
+   "jock_rate_r": {
+    "importance": 0.0016,
+    "sens": "monte",
+    "grille": [
+     -0.053,
+     -0.022,
+     0.009,
+     0.04,
+     0.071
+    ],
+    "proba": [
+     -0.5418,
+     -0.5687,
+     -0.5689,
+     -0.5239,
+     -0.5126
+    ]
+   },
+   "ent_rate_r": {
+    "importance": 0.0013,
+    "sens": "monte",
+    "grille": [
+     -0.055,
+     -0.023,
+     0.009,
+     0.041,
+     0.073
+    ],
+    "proba": [
+     -0.6803,
+     -0.5783,
+     -0.5539,
+     -0.5099,
+     -0.4864
+    ]
+   },
+   "lg_gains": {
+    "importance": 0.0012,
+    "sens": "monte",
+    "grille": [
+     5.603,
+     6.538,
+     7.473,
+     8.407,
+     9.342
+    ],
+    "proba": [
+     -0.5593,
+     -0.5593,
+     -0.5586,
+     -0.5557,
+     -0.5549
+    ]
+   }
+  },
+  "equation_criteres": [
+   "lg_gains",
+   "age",
+   "jock_rate",
+   "ent_rate"
+  ],
+  "mois_mieux_que_officielle::Nouveau modèle simplifié (C4, 38 critères)": "6/7",
+  "mois_mieux_que_officielle::Nouvelle équation (4 critères + cote)": "4/7"
+ }
+}

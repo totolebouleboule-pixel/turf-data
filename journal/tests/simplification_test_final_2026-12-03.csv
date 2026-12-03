@@ -1,0 +1,13 @@
+contexte,modele,courses,gagnants_1er,rendement_1er,logloss,err_calib,paris_valeur,rendement_valeur
+depart,Modèle complexe 100 % (sur ses propres courses A),18817,1.0,7.3254,0.0043,0.0005,17389,4.9847
+depart,Marché (cote corrigée),6754,0.3394,-0.1197,1.863,0.0034,0,-1.0
+depart,Équation officielle (actuelle),6754,0.3417,-0.1024,1.8603,0.0026,4,0.225
+depart,Modèle complexe 100 %,6754,0.3152,-0.1143,3.1957,0.0824,8460,-0.1085
+depart,"Nouveau modèle simplifié (C4, 43 critères)",6754,0.341,-0.1101,1.8604,0.0027,53,0.1736
+depart,Nouvelle équation (6 critères + cote),6754,0.3417,-0.1018,1.8593,0.0019,38,-0.0737
+matin,Modèle complexe 100 % (sur ses propres courses A),18817,1.0,7.3252,0.0056,0.0007,17093,5.061
+matin,Marché (cote corrigée),6754,0.3084,-0.1391,1.9777,0.0083,577,-0.0567
+matin,Équation officielle (actuelle),6754,0.3124,-0.1206,1.9607,0.0029,1215,-0.1542
+matin,Modèle complexe 100 %,6754,0.2741,-0.1591,3.1729,0.083,9216,-0.1672
+matin,"Nouveau modèle simplifié (C4, 38 critères)",6754,0.3111,-0.1318,1.9505,0.0035,1785,-0.0881
+matin,Nouvelle équation (4 critères + cote),6754,0.3102,-0.1262,1.96,0.0025,1413,-0.1446

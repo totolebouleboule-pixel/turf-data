@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-aleas1",
+  "version": "2026-12-03-equation2",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -168,7 +168,52 @@
       "attention": "meilleures probabilités, mais les paris valeur du matin calculés avec cette équation perdent davantage (-19 % contre -4 % en test) : ne pas l'utiliser pour la valeur, seulement pour classer et pour le Monte Carlo"
     },
     "hasard": "bagging (25 ré-échantillonnages) : aucun gain mesurable ; mélange avec 40 % d'arbres régularisés au départ : 34,3 % de gagnants en test, gain trop faible pour justifier la complexité. Le hasard utile reste le Monte Carlo (placé, couplé, trio, multi) avec incertitude.",
-    "usage": "probabilités de victoire = équation du départ si la cote au départ est connue, sinon équation du matin ; puis Monte Carlo. Filtre, contrôle avant départ et valeur restent calculés comme avant."
+    "usage": "probabilités de victoire = équation du départ si la cote au départ est connue, sinon équation du matin ; puis Monte Carlo. Filtre, contrôle avant départ et valeur restent calculés comme avant.",
+    "depart_v2": {
+      "statut": "équation officielle au départ depuis le 03/12/2026 (remplace « depart » pour les probabilités ; « depart » reste la référence des anciens scripts)",
+      "criteres": [
+        "cote au départ par discipline et sa courbure",
+        "régularité",
+        "mouvement de cote",
+        "cote du matin",
+        "classe (gains par course)",
+        "corde",
+        "forme récente"
+      ],
+      "forme": "chaque critère est centré-réduit dans la course (z), puis z, max(0, z+1), max(0, z), max(0, z-1) : effet à morceaux",
+      "coefficients": {
+        "lp_depart_PLAT": 0.96794,
+        "lp_depart_TROT": 0.96709,
+        "lp_depart_OBSTACLE": 1.01316,
+        "lp_depart_carre": -0.03065,
+        "reg_z": -0.07005,
+        "reg_z_sup_m1": -0.00023,
+        "reg_z_sup_0": 0.00713,
+        "reg_z_sup_1": 0.01478,
+        "drift_l_z": -0.07003,
+        "drift_l_z_sup_m1": 0.09041,
+        "drift_l_z_sup_0": -0.00983,
+        "drift_l_z_sup_1": -0.03201,
+        "lpr_z": -0.15077,
+        "lpr_z_sup_m1": -0.0037,
+        "lpr_z_sup_0": 0.05496,
+        "lpr_z_sup_1": 0.06498,
+        "lg_gains_z": 0.01987,
+        "lg_gains_z_sup_m1": 0.02856,
+        "lg_gains_z_sup_0": -0.04889,
+        "lg_gains_z_sup_1": -0.02522,
+        "draw_rel_z": -0.02549,
+        "draw_rel_z_sup_m1": 0.0359,
+        "draw_rel_z_sup_0": -0.01331,
+        "draw_rel_z_sup_1": -0.013,
+        "form_decay_z": -0.04555,
+        "form_decay_z_sup_m1": 0.0182,
+        "form_decay_z_sup_0": 0.03351,
+        "form_decay_z_sup_1": -0.02963
+      },
+      "test_6_mois_masques": "logloss 1.8593 contre 1,8603 pour l'équation v1 et 1,8630 pour le marché ; gagnants 1er choix 34.2% (v1 34,2 %) ; meilleure que la v1 6 mois sur 7 ; erreur de calibration 0,0019 (v1 0,0026)",
+      "script": "scripts/equation_depart_v2.py ; en direct : scripts/probas_course.py"
+    }
   },
   "monte_carlo_aleas": {
     "regle": "Monte Carlo par-dessus l'équation : chaque cheval peut d'abord ne pas être classé (disqualification, chute, arrêt) avec la probabilité de config/aleas.json, puis les autres courent ; performances recalées pour garder les probabilités de victoire de l'équation. Script : scripts/mc_course.py JJMMAAAA R? C?",
