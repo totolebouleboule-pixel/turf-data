@@ -154,3 +154,21 @@ Script : `scripts/recalibration_schemas.py` (sorties dans `journal/tests/` : `sc
 Le recalibré ne fait mieux que 10 mois sur 22 : **aucune amélioration fiable, aucun paramètre modifié** dans `config/reglages.json`. Le modèle « matin × mouvement » du contrôle (33,5 % en test) reste un peu en dessous de la cote au départ (33,9 %), ce qui est attendu.
 
 **Correction** : `scripts/features.py` ne lisait pas la musique écrite en majuscules dans la base (variables de forme vides) ; corrigé. Les conclusions ci-dessus n'utilisent pas ces variables.
+
+## 03/12/2026 (soir) — recherche de la meilleure équation (`scripts/modele_optimal.py`)
+
+Logit conditionnel par course, P(i) = exp(U_i) / Σ exp(U_j). 26 critères sensés proposés (marché, courbure, interactions pays / handicap / grand champ, mouvement de cote, forme, régularité, carrière, classe, jockey et entraîneur calculés sans fuite, âge, repos, corde, poids…). Sélection pas à pas : un critère n'est gardé que s'il améliore la logloss de validation (mars → mai 2026) d'au moins 0,0005. Test : juin → décembre 2026 ; puis glissant mois par mois sur 22 mois (22 638 courses).
+
+| | 1er choix gagnant (test) | Logloss (test) | Glissant 22 mois |
+|---|---|---|---|
+| Départ, méthode actuelle | 33,9 % | 1,8630 | 34,2 % ; 1,8787 |
+| **Départ, équation à 3 critères** (cote au départ, régularité, mouvement de cote) | **34,2 %** | **1,8603** | **34,4 % ; 1,8763 ; mieux 19 mois sur 22** |
+| Départ, + 40 % d'arbres régularisés | 34,3 % | 1,8598 | — |
+| Matin, méthode actuelle | 30,8 % | 1,9777 | 31,0 % ; 1,9894 |
+| **Matin, équation à 5 critères** (cote du matin, courbure, jockey, classe, âge) | **31,2 %** | **1,9607** | **31,0 % ; 1,9754 ; mieux 22 mois sur 22** |
+
+- Lecture : le marché surestime un peu les chevaux très réguliers ; une forte baisse de cote garde un petit bonus, une cote qui s'envole un malus supplémentaire ; le matin, le jockey, la classe et la jeunesse ajoutent de l'information à la cote.
+- Hasard : le bagging n'apporte rien de mesurable ; le mélange avec des arbres apporte +0,1 point, gardé seulement comme piste. Le Monte Carlo reste l'outil pour les paris combinés.
+- Paris valeur : toujours pas rentables. Avec l'équation du matin, ils perdent davantage (−19 % contre −4 % en test) : l'équation sert à classer et à fournir les probabilités, pas à chercher la valeur.
+
+**Changement** : section `modele_optimal` ajoutée à `config/reglages.json` (coefficients des deux équations) et script `scripts/probas_course.py` pour une course en direct. Filtre, contrôle avant départ et valeur inchangés.

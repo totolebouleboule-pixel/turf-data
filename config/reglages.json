@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-filtre3",
+  "version": "2026-12-03-equation1",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -114,5 +114,60 @@
     "baisse_cote_confirmation": -0.3,
     "fraction_mise": 0.5,
     "repere_mesure": "chevaux dont la cote chute de plus de 50 % avec une cote finale <= 10 : 21 % de gagnants, rendement -8,3 % (déc. 2024 -> mai 2026) puis -0,2 % (juin -> déc. 2026). C'est le signal le plus proche de l'équilibre, mais il n'est pas prouvé rentable : le présenter comme un pari spéculatif."
+  },
+  "modele_optimal": {
+    "equation": "logit conditionnel par course : P(i) = exp(U_i) / somme_j exp(U_j), U_i = somme_k coef_k * x_ik. Script de calcul : scripts/probas_course.py ; recherche et tests : scripts/modele_optimal.py",
+    "variables": {
+      "lp_depart_FAM / lp_matin_FAM": "log de la probabilité de la cote (au départ / du matin) corrigée par l'exposant du biais, dans la discipline du cheval (0 sinon)",
+      "lp_matin_carre": "(log probabilité du matin)^2 : courbure, accentue le biais favori-outsider",
+      "regularite_z": "part des 5 dernières courses dans les 3 premiers (musique), centrée-réduite dans la course",
+      "jockey_z": "taux de victoire du jockey (config/jockeys_12mois.csv), centré-réduit dans la course",
+      "classe_gains_z": "log(1 + gains par course en euros), centré-réduit dans la course",
+      "age_z": "âge, centré-réduit dans la course",
+      "baisse_forte / hausse_forte": "1 si la cote baisse de plus de 40 % / fait plus que doubler entre le matin et le départ",
+      "drift_log": "log(1 + variation de cote matin -> départ), variation bornée entre -0,9 et +5"
+    },
+    "depart": {
+      "criteres": [
+        "cote au départ par discipline",
+        "régularité",
+        "mouvement de cote"
+      ],
+      "coefficients": {
+        "lp_depart_PLAT": 1.0061,
+        "lp_depart_TROT": 1.0268,
+        "lp_depart_OBSTACLE": 1.0339,
+        "regularite_z": -0.0698,
+        "baisse_forte": -0.0291,
+        "hausse_forte": -0.1327,
+        "drift_log": -0.1028
+      },
+      "test_6_mois": "1er choix gagnant 34,2 % (méthode actuelle 33,9 %), logloss 1,8603 (1,8630)",
+      "glissant_22_mois": "mieux 19 mois sur 22 ; gagnants 34,4 % contre 34,2 % ; logloss 1,8763 contre 1,8787",
+      "lecture": "le marché surestime légèrement les chevaux très réguliers ; une cote qui baisse fortement garde un petit bonus, une cote qui s'envole un malus supplémentaire"
+    },
+    "matin": {
+      "criteres": [
+        "cote du matin par discipline",
+        "courbure",
+        "taux du jockey",
+        "classe (gains par course)",
+        "âge"
+      ],
+      "coefficients": {
+        "lp_matin_PLAT": 0.2095,
+        "lp_matin_TROT": 0.2233,
+        "lp_matin_OBSTACLE": 0.2278,
+        "lp_matin_carre": -0.1523,
+        "jockey_z": 0.0618,
+        "classe_gains_z": 0.1025,
+        "age_z": -0.0813
+      },
+      "test_6_mois": "1er choix gagnant 31,2 % (méthode actuelle 30,8 %), logloss 1,9607 (1,9777), erreur de calibration 0,0029 (0,0083)",
+      "glissant_22_mois": "mieux 22 mois sur 22 en logloss (1,9754 contre 1,9894) ; gagnants identiques (31,0 %)",
+      "attention": "meilleures probabilités, mais les paris valeur du matin calculés avec cette équation perdent davantage (-19 % contre -4 % en test) : ne pas l'utiliser pour la valeur, seulement pour classer et pour le Monte Carlo"
+    },
+    "hasard": "bagging (25 ré-échantillonnages) : aucun gain mesurable ; mélange avec 40 % d'arbres régularisés au départ : 34,3 % de gagnants en test, gain trop faible pour justifier la complexité. Le hasard utile reste le Monte Carlo (placé, couplé, trio, multi) avec incertitude.",
+    "usage": "probabilités de victoire = équation du départ si la cote au départ est connue, sinon équation du matin ; puis Monte Carlo. Filtre, contrôle avant départ et valeur restent calculés comme avant."
   }
 }

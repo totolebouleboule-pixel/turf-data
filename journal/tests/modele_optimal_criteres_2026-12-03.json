@@ -1,0 +1,14 @@
+{
+ "depart": [
+  "marche_depart",
+  "regularite_z",
+  "mouvement_cote"
+ ],
+ "matin": [
+  "marche_matin",
+  "courbure_matin",
+  "jockey_z",
+  "classe_gains_z",
+  "age_z"
+ ]
+}

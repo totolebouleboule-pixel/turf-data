@@ -21,6 +21,9 @@ Dépôt de l'utilisateur pour ses analyses de courses PMU. Répondre en françai
 ## Recalibration (dimanche)
 Concaténer `data/*.csv.gz` et `data/quotidien/*.csv`, recalculer les tables jockeys et entraîneurs sur 12 mois glissants, entraîner sur tout sauf les 6 derniers mois (ou les 30 % les plus récents si moins d'un an), tester sur la période récente, par discipline (plat, trot). Ne modifier un paramètre de `config/reglages.json` que si le test s'améliore. Noter les résultats dans `config/historique_calibrations.md`.
 
+## Probabilités (depuis le 03/12/2026)
+Calculer les probabilités de victoire avec `python scripts/probas_course.py JJMMAAAA R? C?` (équation `modele_optimal` de `config/reglages.json` : équation du départ si la cote au départ est connue, sinon équation du matin), puis Monte Carlo pour placé, couplé, trio et multi. Filtre, contrôle avant départ et valeur restent calculés comme avant. Relever les cotes du matin tôt : le PMU remplace parfois la cote de référence peu avant le départ.
+
 ## Filtre des courses (rapport du matin)
 Appliquer `filtre_courses` de `config/reglages.json` : ne proposer les paris du jour et la combinaison la plus sûre que sur les courses où le favori du matin a au moins 35 % de probabilité, avec 12 partants ou moins, hors handicap. Le dire dans le rapport : ce filtre fait gagner le premier choix plus souvent (environ 45 % au lieu de 34 %), mais ne rend pas les paris rentables, car les cotes y sont plus basses.
 Pour chaque pari proposé, ajouter le contrôle avant le départ (`filtre_courses.controle_avant_depart`) : ne jouer que si la cote du favori du matin n'a pas monté de plus de 10 % et qu'aucun autre cheval n'a vu sa cote baisser de plus de 40 %. Avec ce contrôle, le favori gagne environ 53 % des courses gardées (rendement environ −8 %). Parler de « mouvements de cotes anormaux », jamais de courses truquées : ces mouvements ont souvent des causes légitimes.
