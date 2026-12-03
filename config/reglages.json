@@ -1,0 +1,29 @@
+{
+  "version": "2026-12-03",
+  "source_calibration": "data/apercu_2026-09_2026-11.csv (458 courses, 02/09-02/11/2026)",
+  "marche": {
+    "exposant_biais_favori_outsider": {"PLAT": 1.13, "TROT": 1.11},
+    "derive_cote_monte_plus_25pct_multiplicateur": 0.55,
+    "derive_cote_baisse_plus_25pct_multiplicateur": 1.5,
+    "ajustement_criteres_max_si_cote_depart": 0.10
+  },
+  "couple": {
+    "lambda_harville": {"PLAT": 1.0, "TROT": 0.75},
+    "monte_carlo_place": {"PLAT": false, "TROT": true}
+  },
+  "criteres_sans_cote": {
+    "forme_decroissance": 0.75,
+    "classe_gains_par_course": {"quart_sup": 1.0, "deuxieme_quart": 0.4, "moitie_inf": -0.5},
+    "poids_leger_1_5kg_sous_moyenne": -0.3,
+    "trot_deferre_4_pieds": 0.3,
+    "trot_deferre_premiere_fois": 0.5,
+    "temperature_softmax": 3
+  },
+  "paris": {
+    "cote_max": 20,
+    "valeur_min": 1.10,
+    "valeur_opportunite_rare": 1.25,
+    "fraction_kelly": 0.25,
+    "paris_par_jour_max": 3
+  }
+}

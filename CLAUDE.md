@@ -1,0 +1,22 @@
+# turf-data — consignes pour Claude
+
+Dépôt de l'utilisateur pour ses analyses de courses PMU. Répondre en français.
+
+## Contenu
+- `data/` : historique des courses (CSV produits par `scripts/telecharger_historique_pmu.py`). Un fichier par période ; `data/quotidien/AAAA-MM.csv` pour les ajouts journaliers.
+- `config/reglages.json` : paramètres calibrés de la méthode. Les lire avant chaque analyse ; ils priment sur les valeurs par défaut de la compétence `analyse-turf-probabiliste`.
+- `scripts/` : téléchargement (`telecharger_historique_pmu.py`), variables (`features.py`), calibration (`model.py`, `litt.py`), Monte Carlo (`monte_carlo.py`, `test_mc.py`). Fichier analysé : variable d'environnement `TURF_CSV`.
+- `journal/paris.csv` : paris proposés chaque matin et leur résultat (date, réunion, course, nom_course, pari, probabilité, cote_matin, valeur, mise_unites, resultat, gain_unites).
+
+## Règles de lecture des CSV
+- `gains_carriere` en centimes : diviser par 100.
+- `place_arrivee` vide = non placé : garder la ligne. Exclure seulement `statut` ≠ PARTANT.
+
+## Routine du matin (ajout des données)
+1. Télécharger la veille : `python scripts/telecharger_historique_pmu.py AAAA-MM-JJ AAAA-MM-JJ` (sortie `historique_pmu.csv`), puis l'ajouter à `data/quotidien/AAAA-MM.csv` (sans répéter l'en-tête).
+2. Compléter `journal/paris.csv` avec les résultats des paris de la veille.
+3. Commit court en français (« Données du JJ/MM/AAAA »), push sur `main`.
+4. Si l'accès au PMU est bloqué depuis le shell (403), ne pas contourner : le signaler dans le rapport et ne pousser que le journal.
+
+## Recalibration (dimanche)
+Concaténer `data/*.csv` et `data/quotidien/*.csv`, entraîner sur tout sauf les 6 derniers mois (ou les 30 % les plus récents si moins d'un an), tester sur la période récente, par discipline (plat, trot). Ne modifier un paramètre de `config/reglages.json` que si le test s'améliore. Noter les résultats dans `config/historique_calibrations.md`.
