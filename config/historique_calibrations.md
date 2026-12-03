@@ -75,3 +75,12 @@ Apprentissage : 22 950 courses (02/12/2024 → 24/11/2026). Test : 256 courses (
 **Schémas directeurs (importance, modèle du matin)** : cote du matin, de très loin ; puis rang de la cote du matin, classe (gains par course), âge relatif, taux du jockey, poids, taux de places en carrière, régularité, taux de l'entraîneur, nombre de partants, corde.
 
 **Conclusion** : plus de données ne rapproche pas de 100 % sur les courses futures ; le plafond se situe autour de 30 à 35 % de gagnants pour le premier choix. Les données servent à affiner légèrement les probabilités (modèle du matin), pas à prédire avec certitude. Piste à suivre dans le journal : trot, valeur ≥ 1,2, cote au départ ≤ 10.
+
+## 03/12/2026 — vérification sur 6 mois de la piste « trot, valeur ≥ 1,2, cote au départ ≤ 10 »
+
+| Période | Paris | Gagnés | Rendement | Fourchette à 90 % | Probabilité que le vrai rendement soit positif |
+|---|---|---|---|---|---|
+| Juin → déc. 2026 | 32 | 5 | −6,6 % | −70 % à +71 % | 42 % |
+| Déc. 2025 → mai 2026 | 56 | 8 | +15,5 % (−2,3 % sans le meilleur gain) | −44 % à +81 % | 64 % |
+
+Environ 5 paris par mois : beaucoup trop peu pour conclure. Piste maintenue en observation, à suivre « sur le papier » dans le journal, sans argent réel, jusqu'à au moins 200 paris.
