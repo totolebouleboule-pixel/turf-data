@@ -94,3 +94,18 @@ Nouvelles variables : cote et place aux deux courses précédentes, jours de rep
 - Arbres très complexes : 100 % sur l'apprentissage, 22 à 27 % sur la dernière semaine.
 - Les variables d'historique du cheval n'apportent rien de mesurable : le marché les intègre déjà.
 - Écart type sur 256 courses : environ ±2,8 points. Tous les modèles raisonnables se valent, entre 27 et 28,5 %.
+
+## 03/12/2026 — moyenne de tous les modèles, et courses où tous les modèles échouent
+
+**Moyenne des modèles** (dernière semaine / 3 semaines de validation) :
+- Cote au départ seule : 27,3 % / 33,1 % de gagnants ; logloss 2,017 / 1,930.
+- Moyenne de tous les modèles : 27,0 % / 30,2 %.
+- Moyenne des modèles raisonnables : 30,1 % / 31,2 % ; logloss 2,039 / 1,939.
+
+Elle fait mieux sur une semaine, moins bien sur les trois précédentes, et sa logloss est toujours moins bonne que celle de la cote : non retenue.
+
+**Taux de gagnants par modèle (dernière semaine)** : de 21,9 % (arbres très complexes, matin) à 28,5 % (régression logistique avec l'historique du cheval) ; cote seule 27,3 %.
+
+**Courses où aucun modèle n'a trouvé le gagnant** : 132 sur 256 (52 %). Points communs : peu marqués. Le trot monté y est surreprésenté (13,6 % contre 4,8 %, sur une seule semaine), avec des chevaux un peu plus âgés. Le favori n'y était pas plus faible.
+
+**Règle d'exclusion apprise sur décembre 2025 → mai 2026, testée sur juin → décembre 2026 (6 190 courses)** : le meilleur indicateur est la probabilité du favori au matin. En écartant les courses imprévisibles, le premier choix gagne plus souvent (33,7 % → 46,6 % quand on garde le quart le plus prévisible), mais le rendement ne change pas (environ −12,5 %), car les cotes y sont plus basses. Règle simple retenue pour le rapport (`filtre_courses`) : favori du matin à 35 % ou plus, 12 partants ou moins, hors handicap → 27 % des courses gardées, 44,8 % de gagnants, rendement −13,7 %.

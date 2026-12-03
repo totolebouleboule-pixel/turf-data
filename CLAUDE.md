@@ -20,3 +20,6 @@ Dépôt de l'utilisateur pour ses analyses de courses PMU. Répondre en françai
 
 ## Recalibration (dimanche)
 Concaténer `data/*.csv.gz` et `data/quotidien/*.csv`, recalculer les tables jockeys et entraîneurs sur 12 mois glissants, entraîner sur tout sauf les 6 derniers mois (ou les 30 % les plus récents si moins d'un an), tester sur la période récente, par discipline (plat, trot). Ne modifier un paramètre de `config/reglages.json` que si le test s'améliore. Noter les résultats dans `config/historique_calibrations.md`.
+
+## Filtre des courses (rapport du matin)
+Appliquer `filtre_courses` de `config/reglages.json` : ne proposer les paris du jour et la combinaison la plus sûre que sur les courses où le favori du matin a au moins 35 % de probabilité, avec 12 partants ou moins, hors handicap. Le dire dans le rapport : ce filtre fait gagner le premier choix plus souvent (environ 45 % au lieu de 34 %), mais ne rend pas les paris rentables, car les cotes y sont plus basses.
