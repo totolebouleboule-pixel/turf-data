@@ -1,0 +1,11 @@
+jeu,methode,courses,gagnants_1er_choix,logloss,erreur_calibration,paris_valeur,rendement_valeur
+apprentissage,Cote du matin corrigée,18817,0.3125,1.9913,0.0071,13335,-0.2501
+apprentissage,Matin x mouvement (modèle du contrôle),18817,0.3418,1.8909,0.0022,178,-0.2843
+apprentissage,Cote au départ corrigée (méthode actuelle),18817,0.3447,1.8834,0.002,0,-1.0
+apprentissage,Recalibré (schémas + courses précédentes),18817,0.3453,1.8823,0.0018,1,-1.0
+test 6 mois,Cote du matin corrigée,6754,0.3084,1.9777,0.0083,5177,-0.2011
+test 6 mois,Matin x mouvement (modèle du contrôle),6754,0.3349,1.8736,0.0038,180,-0.2756
+test 6 mois,Cote au départ corrigée (méthode actuelle),6754,0.3394,1.863,0.0034,0,-1.0
+test 6 mois,Recalibré (schémas + courses précédentes),6754,0.3408,1.863,0.003,1,-1.0
+glissant 2025-03 -> 2026-12,Cote au départ corrigée (méthode actuelle),22638,0.3416,1.8787,0.0024,0,-1.0
+glissant 2025-03 -> 2026-12,Recalibré (schémas + courses précédentes),22638,0.3421,1.879,0.0019,2,-1.0

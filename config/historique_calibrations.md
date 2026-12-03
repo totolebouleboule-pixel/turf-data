@@ -129,3 +129,28 @@ Un cheval dont la cote chute de plus de 50 % (argent tardif) gagne 18,8 % / 19,7
 - Le filtre de base reste le plus stable : 52,9 % puis 53,1 % de gagnants, rendement −9,8 % puis −8,0 %.
 - Ajout d'un niveau « très sûr » (favori du matin ≥ 50 %, 12 partants ou moins, hors handicap, favori qui ne dérive pas de plus de 10 %) : 68,0 % puis 62,6 % de gagnants, rendement −2,9 % puis −8,7 %.
 - Opportunités hors filtre (argent tardif) : cote qui chute de plus de 50 % avec une cote finale ≤ 10 : 21 % de gagnants, rendement −8,3 % puis −0,2 % ; aucune variante positive sur les deux périodes. Règle « hors filtre » ajoutée avec de strictes conditions et une mise réduite de moitié.
+
+## 03/12/2026 (soir) — analyse des probabilités passées, schémas et recalibration
+
+Script : `scripts/recalibration_schemas.py` (sorties dans `journal/tests/` : `schemas_probabilites_2026-12-03.csv`, `recalibration_2026-12-03.csv`, `recalibration_glissant_2026-12-03.csv`, `recalibration_coefficients_2026-12-03.csv`). Base : 25 571 courses complètes (cotes du matin et au départ pour tous les partants, arrivée connue), 289 636 partants, 02/12/2024 → 01/12/2026. Apprentissage avant le 01/06/2026, test sur les 6 derniers mois, puis vérification glissante sur toute la base (ré-entraînement chaque mois, 22 638 courses, mars 2025 → décembre 2026).
+
+**Schéma 1 — réel contre prévu par tranche de probabilité (cote au départ corrigée)** : le modèle est bien calibré partout (rapport réel / prévu entre 0,94 et 1,07). Seule récurrence stable : les chevaux à moins de 2 % gagnent 12 à 14 % moins que prévu (cotes au-delà de 50/1, déjà exclues par `cote_max` = 20). Les favoris à 60 % et plus : 1,07 à l'apprentissage, 0,98 en test, donc du bruit.
+
+**Schéma 2 — par discipline, pays, handicap** : aucun écart stable. En handicap, la tranche 5-15 % gagne un peu plus que prévu (1,13) et la tranche 15-30 % un peu moins (0,90), sur peu de courses.
+
+**Schéma 3 — mouvement de cote (hypothèse de l'utilisateur : jouer les fortes baisses)** : un cheval dont la cote baisse de plus de 40 % gagne 1,9 à 3,4 fois plus que ne l'annonçait sa cote du matin, et même légèrement plus que sa cote finale (rapport 1,02 à 1,10). La baisse n'est donc pas tout à fait intégrée dans la cote, mais l'avantage (environ 5 à 10 %) reste inférieur au prélèvement du PMU : rendement −6 % à −19 % selon la cote finale, −47 % au-delà de 20/1. Intuition confirmée dans le sens, pas rentable.
+
+**Schéma 4 — courses précédentes** : la sur-performance passée d'un cheval par rapport au modèle ne prédit rien (rapport 0,96 à 1,03 sans ordre). Pour le jockey, léger effet (0,98 → 1,03 du quintile le plus bas au plus haut), trop faible pour être joué.
+
+**Modèle recalibré** (logit conditionnel : cote au départ et du matin par discipline, pays, handicap, taille du champ, mouvement de cote, sur-performance passée du cheval et du jockey) :
+
+| | Gagnants 1er choix | Logloss | Erreur de calibration |
+|---|---|---|---|
+| Test 6 mois, méthode actuelle | 33,9 % | 1,8630 | 0,0034 |
+| Test 6 mois, recalibré | 34,1 % | 1,8630 | 0,0030 |
+| Glissant sur toute la base, méthode actuelle | 34,2 % | **1,8787** | 0,0024 |
+| Glissant sur toute la base, recalibré | 34,2 % | 1,8790 | 0,0019 |
+
+Le recalibré ne fait mieux que 10 mois sur 22 : **aucune amélioration fiable, aucun paramètre modifié** dans `config/reglages.json`. Le modèle « matin × mouvement » du contrôle (33,5 % en test) reste un peu en dessous de la cote au départ (33,9 %), ce qui est attendu.
+
+**Correction** : `scripts/features.py` ne lisait pas la musique écrite en majuscules dans la base (variables de forme vides) ; corrigé. Les conclusions ci-dessus n'utilisent pas ces variables.

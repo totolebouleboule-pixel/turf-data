@@ -9,7 +9,7 @@ def parse_musique(m):
     """Return list of finishing positions, most recent first (None = unplaced/DQ/fall)."""
     if not isinstance(m, str):
         return []
-    m = re.sub(r"\(\d+\)", "", m)
+    m = re.sub(r"\(\d+\)", "", m.lower())  # la base stocke parfois la musique en majuscules
     out = []
     for pos, _disc in re.findall(r"([0-9A-Z])([a-z])", m):
         if pos.isdigit() and pos != "0":
