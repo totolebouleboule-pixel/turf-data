@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03-filtre",
+  "version": "2026-12-03-filtre2",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -86,7 +86,15 @@
     "partants_max": 12,
     "exclure_handicap": true,
     "effet_mesure": "test juin -> déc. 2026 : 27 % des courses gardées ; le premier choix y gagne 44,8 % (contre 33,7 % sur toutes les courses), mais le rendement reste à -13,7 % (contre -12,3 %), car les cotes y sont plus basses",
-    "a_surveiller": "le trot monté était surreprésenté dans les courses où tous les modèles ont échoué (13,6 % contre 4,8 %) sur une seule semaine : à confirmer avant de l'exclure"
+    "a_surveiller": "le trot monté était surreprésenté dans les courses où tous les modèles ont échoué (13,6 % contre 4,8 %) sur une seule semaine : à confirmer avant de l'exclure",
+    "controle_avant_depart": {
+      "regle": "juste avant le départ, ne jouer la course que si (1) la cote du favori du matin n'a pas monté de plus de 10 % et (2) aucun autre cheval n'a vu sa cote baisser de plus de 40 %",
+      "favori_derive_max": 0.1,
+      "autre_cheval_chute_max": -0.4,
+      "effet_mesure": "filtre + aucun mouvement anormal : le favori gagne 53,3 % des courses sur les deux périodes testées (déc. 2024 -> mai 2026 : 1 138 courses ; juin -> déc. 2026 : 435 courses), rendement -9,3 % puis -7,6 % (contre -12 à -14 % sur toutes les courses). Meilleur résultat obtenu, mais toujours négatif.",
+      "signal_fort": "un favori du matin dont la cote monte de plus de 40 % ne gagne que 21 % des courses (contre 31 %) : ne jamais le jouer",
+      "argent_tardif": "le cheval dont la cote chute de plus de 50 % gagne environ 19 % et rapporte -4,9 % puis -0,4 % : proche de l'équilibre, pas rentable"
+    }
   },
   "ensemble_modeles": "moyenne des modèles raisonnables : 30,1 % de gagnants sur la dernière semaine contre 27,3 % pour la cote, mais 31,2 % contre 33,1 % sur les 3 semaines précédentes, et une moins bonne logloss que la cote dans les deux cas : pas d'amélioration fiable, non retenue"
 }

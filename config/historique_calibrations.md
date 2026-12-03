@@ -109,3 +109,16 @@ Elle fait mieux sur une semaine, moins bien sur les trois précédentes, et sa l
 **Courses où aucun modèle n'a trouvé le gagnant** : 132 sur 256 (52 %). Points communs : peu marqués. Le trot monté y est surreprésenté (13,6 % contre 4,8 %, sur une seule semaine), avec des chevaux un peu plus âgés. Le favori n'y était pas plus faible.
 
 **Règle d'exclusion apprise sur décembre 2025 → mai 2026, testée sur juin → décembre 2026 (6 190 courses)** : le meilleur indicateur est la probabilité du favori au matin. En écartant les courses imprévisibles, le premier choix gagne plus souvent (33,7 % → 46,6 % quand on garde le quart le plus prévisible), mais le rendement ne change pas (environ −12,5 %), car les cotes y sont plus basses. Règle simple retenue pour le rapport (`filtre_courses`) : favori du matin à 35 % ou plus, 12 partants ou moins, hors handicap → 27 % des courses gardées, 44,8 % de gagnants, rendement −13,7 %.
+
+## 03/12/2026 — mouvements de cotes anormaux (filtre renforcé)
+
+Mesuré sur deux périodes séparées (A : déc. 2024 → mai 2026, 17 016 courses ; B : juin → déc. 2026, 6 190 courses) :
+
+| | Favori du matin gagne (A / B) | Rendement du favori au départ (A / B) |
+|---|---|---|
+| Toutes les courses | 31,4 % / 30,8 % | −9,5 % / −12,1 % |
+| Filtre (favori ≥ 35 %, 12 partants ou moins) | 46,1 % / 43,8 % | −10,1 % / −11,8 % |
+| Favori du matin dont la cote monte de plus de 40 % | **21,1 % / 20,8 %** | −9,2 % / −17,0 % |
+| **Filtre + aucun mouvement anormal** | **53,3 % / 53,1 %** | **−9,3 % / −7,6 %** |
+
+Un cheval dont la cote chute de plus de 50 % (argent tardif) gagne 18,8 % / 19,7 % des courses et rapporte −4,9 % / −0,4 % : proche de l'équilibre, sans être rentable. Le contrôle avant le départ est ajouté au filtre. Ces mouvements ne prouvent aucune tricherie : ils ont souvent des causes légitimes (non-partant, changement de jockey, piste, information d'écurie).
