@@ -1,3 +1,6 @@
 date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,resultat,gain_unites
-2026-12-03,1,8,PRIX PAUL BUQUET,Couplé gagnant 2-8,0.123,,1.30,,perdu (arrivée 8-11-3-7),
-2026-12-03,4,8,PRIX DE REVOUIROLLE,Mini Multi en 5 : 2-3-5-6-7,0.16,,,,"gagné (arrivée provisoire 2-3-7-6, rapport à compléter)",
+2026-12-03,1,8,PRIX PAUL BUQUET,Couplé gagnant 2-8,0.123,,1.30,,perdu (arrivée 8-11-3-7),0 (mise non notée)
+2026-12-03,4,8,PRIX DE REVOUIROLLE,Mini Multi en 5 : 2-3-5-6-7,0.16,,,,non joué (NE PAS JOUER au contrôle ; arrivée 2-3-7-6),0
+2026-12-04,4,1,PRIX DE BEDOUS,"Simple gagnant 1 TIPINSO (indicatif, sans valeur)",0.471,1.6,0.75,0.5,,
+2026-12-04,5,7,PRIX ICI NORMANDIE,"Simple gagnant 11 NINA DES MONTS (indicatif, sans valeur)",0.473,1.6,0.76,0.5,,
+2026-12-04,5,7,PRIX ICI NORMANDIE,"Combinaison 10 € gagnants 11-7-9 (6,70/1,70/1,60 €)",0.776,,0.92,,,
