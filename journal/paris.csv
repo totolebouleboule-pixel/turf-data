@@ -4,5 +4,10 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-04,4,1,PRIX DE BEDOUS,"Simple gagnant 1 TIPINSO (indicatif, sans valeur)",0.471,1.6,0.75,0.5,perdu (arrivée 6-1-3-5),-0.5
 2026-12-04,5,7,PRIX ICI NORMANDIE,"Simple gagnant 11 NINA DES MONTS (indicatif, sans valeur)",0.473,1.6,0.76,0.5,non joué (NE PAS JOUER au contrôle ; arrivée 8-10-9-4),0
 2026-12-04,5,7,PRIX ICI NORMANDIE,"Combinaison 10 € gagnants 11-7-9 (6,70/1,70/1,60 €)",0.776,,0.92,,non joué (NE PAS JOUER au contrôle ; arrivée 8-10-9-4),0
-2026-12-05,6,1,PRIX DES NARCISSES,"Simple gagnant 5 ONYX DARK (indicatif, sans valeur, ✅ très sûr)",0.527,1.4,0.74,0.5,,
-2026-12-05,6,1,PRIX DES NARCISSES,"Combinaison 10 € gagnants 5-3-8 (7,80/1,10/1,10 €)",0.736,,0.80,,,
+2026-12-05,6,1,PRIX DES NARCISSES,"Simple gagnant 5 ONYX DARK (indicatif, sans valeur, ✅ très sûr)",0.527,1.4,0.74,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-2-6-4, le 5 aurait gagné)",0
+2026-12-05,6,1,PRIX DES NARCISSES,"Combinaison 10 € gagnants 5-3-8 (7,80/1,10/1,10 €)",0.736,,0.80,,"non joué (NE PAS JOUER au contrôle ; arrivée 5-2-6-4, le 5 aurait gagné)",0
+2026-12-06,1,8,PRIX DE FECHAIN,"Simple gagnant 9 MAINTENANTOUJAMAIS (indicatif, sans valeur, ✅ très sûr)",0.568,1.4,0.80,0.5,,
+2026-12-06,1,2,PRIX SALON MER ET VIGNE (REGIONS-3 ANS),"Simple gagnant 12 NEBRASKA DE GINIER (indicatif, sans valeur)",0.490,1.7,0.83,0.5,,
+2026-12-06,4,3,PRIX MORGEX,"Simple gagnant 2 TEEN SPIRIT (indicatif, sans valeur)",0.451,1.7,0.77,0.5,,
+2026-12-06,1,8,PRIX DE FECHAIN,"Combinaison 10 € gagnants 9-7-3 (7,40/1,50/1,10 €)",0.834,,0.87,,,
+2026-12-06,1,9,PRIX DE MARENNES-OLERON,"Opportunité hors filtre éventuelle 16 L'ARCHANGE (seulement si cote ≤ 6,1 au départ, mise 0,5 × normale)",0.154,8.7,1.34,,,
