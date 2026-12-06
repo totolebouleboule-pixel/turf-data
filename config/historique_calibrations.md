@@ -271,3 +271,25 @@ Script : `scripts/modele_sans_cote.py` (résultats : `journal/tests/modele_sans_
 | Notre cote + marché du matin (Benter) | 30,9 % | 1,9632 | poids de notre cote +0,27 : ajoute un peu d'information au marché du matin |
 
 Conclusion : sans les cotes, on perd près de 9 points de gagnants ; jouer quand la cote du PMU est plus haute que la nôtre perd 19 à 31 %. La cote du PMU (pari mutuel : répartition de l'argent des parieurs, pas de bookmaker) contient plus d'information que nos critères. Nos critères n'aident qu'à compléter la cote du matin, ce que fait déjà l'équation du matin. **Aucun changement.**
+
+## 06/12/2026 — recalibration du dimanche
+
+Script : `scripts/recalibration_hebdo.py` (nouveau, à relancer chaque dimanche ; résultats : `journal/tests/recalibration_hebdo_2026-12-06.json`). Données : base + `data/quotidien/2026-12.csv` (journée du 02/12 manquante, téléchargée et ajoutée ce jour), 459 924 lignes, 39 567 courses avec arrivée du 02/12/2024 au 05/12/2026 (trot 18 696, plat 17 999, obstacles 2 872). Apprentissage avant le 05/06/2026, test du 05/06 au 05/12/2026 (10 551 courses, dont 6 772 avec toutes les cotes).
+
+| Paramètre | Actuel → ré-appris | Test (logloss, plus petit = mieux) | Décision |
+|---|---|---|---|
+| Exposant biais favori-outsider | PLAT 1,116 → 1,124 ; TROT 1,114 → 1,132 ; OBST. 1,064 → 1,093 | légèrement moins bon dans les 3 disciplines | inchangé |
+| λ de Harville (2e) | PLAT 0,91 → **0,82** ; TROT 0,80 → **0,73** ; OBST. 1,0 → 0,81 | PLAT 1,9293 → 1,9256 (6 mois sur 6) ; TROT 2,0082 → 2,0053 (5 sur 6, 1 égal) ; OBST. 1,7890 → 1,7850 (± 0,006, non significatif) | **PLAT et TROT modifiés**, obstacles inchangé |
+| Multiplicateurs de mouvement de cote | baisse > 40 % 2,16 → 2,49 … hausse > 100 % 0,27 → 0,29 | 1,8743 → 1,8739 (± 0,0004, 4 mois sur 7) ; la cote au départ fait mieux (1,8638) | inchangé |
+| Équation du départ v2 | coefficients quasi identiques (écart max 0,0001) | 1,8599 = 1,8599 (marché 1,8672) ; 1er choix 34,2 % (marché 33,9 %) | inchangée |
+| Équation du matin | écart max 0,007 | 1,9619 = 1,9618 (marché du matin 1,9797) | inchangée |
+| Monte Carlo contre Harville (placé, test) | — | PLAT 0,5060 → 0,5032 ; TROT 0,4959 → 0,4833 | Monte Carlo confirmé |
+
+- **Critères hors cote** (classe, forme, régularité, âge, jockey, entraîneur, + poids et corde en plat) : seuls, 1er choix gagnant 22 % (plat) et 26 % (trot). Combinés à la Benter : utiles avec la cote du matin (plat 2,0406 → 2,0272, trot 1,9414 → 1,9340, obstacles 1,9167 → 1,9046), inutiles avec la cote au départ (poids des critères −0,10 à −0,01, logloss inchangée). Conforme à l'équation du matin déjà en place.
+- **Rendement réel d'un pari gagnant (test, cote au départ)** : −24,2 % sur 91 182 partants ; par tranche de cote de −11 % (cote 2 à 3) à −45 % (cote > 40) ; plat −22 %, trot −26 %, obstacles −21 %. 7 hippodromes sur 91 (≥ 200 partants) positifs au test, tous négatifs à l'apprentissage sauf Varig Orkla (Norvège, +21 % puis +24 %, 162 puis 200 partants seulement) : rien de confirmé, ce nombre de poches positives est celui attendu par le hasard.
+- **Composite expérimental** (`scripts/evaluer_composite.py`, 152 courses du 02 au 05/12) : logloss marché 1,9571, équation officielle 1,9533, composite honnête 1,9578, triche 1,9561. Loin des 2 000 courses requises.
+- **Pistes à re-tester** (courses après le 01/12/2026) et **cote de consensus** (relevés depuis le 03/12) : trop peu de données (4 jours, moins de 4 semaines de relevés) ; reporté.
+- Tables `config/jockeys_12mois.csv` (1 893 lignes) et `config/entraineurs_12mois.csv` (2 060 lignes) recalculées sur le 06/12/2025 → 05/12/2026.
+- **Journal des paris** (03 → 06/12) : 12 propositions, 2 jouées (couplé 2-8 du 03/12 perdu, mise non notée ; simple 1 du 04/12 perdu, −0,5 u). Le contrôle avant départ a écarté les 8 autres (et l'opportunité du 06/12). Simples gagnants proposés : 2 gagnants sur 6 (06/12 d'après l'arrivée officielle, non encore noté au journal) pour 3,0 attendus par le modèle : écart dans le hasard.
+
+**Changement** : `couple.lambda_harville` PLAT 0,82 et TROT 0,73 (version 2026-12-06-recalibration). Rien d'autre : aucun critère ni aucune poche ne bat le marché sur la période de test.

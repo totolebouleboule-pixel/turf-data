@@ -1,0 +1,1237 @@
+{
+ "donnees": {
+  "lignes_brutes": 459924,
+  "lignes_uniques": 459924,
+  "partants_avec_arrivee": 439464,
+  "courses": 39567,
+  "du": "2024-12-02",
+  "au": "2026-12-05",
+  "coupure_test": "2026-06-05",
+  "courses_par_famille": {
+   "TROT": 18696,
+   "PLAT": 17999,
+   "OBSTACLE": 2872
+  },
+  "courses_test": 10551
+ },
+ "table_jockeys": {
+  "lignes": 1893,
+  "fenetre": "2025-12-05 -> 2026-12-05"
+ },
+ "table_entraineurs": {
+  "lignes": 2060,
+  "fenetre": "2025-12-05 -> 2026-12-05"
+ },
+ "exposant": {
+  "PLAT": {
+   "courses_test": 2753,
+   "actuel": 1.116,
+   "appris": 1.124,
+   "optimum_sur_test": 1.091,
+   "ll_test_actuel": 1.92235,
+   "ll_test_appris": 1.92247,
+   "ll_test_brut": 1.92431
+  },
+  "TROT": {
+   "courses_test": 3453,
+   "actuel": 1.114,
+   "appris": 1.132,
+   "optimum_sur_test": 1.115,
+   "ll_test_actuel": 1.82329,
+   "ll_test_appris": 1.8234,
+   "ll_test_brut": 1.82832
+  },
+  "OBSTACLE": {
+   "courses_test": 566,
+   "actuel": 1.064,
+   "appris": 1.093,
+   "optimum_sur_test": 1.056,
+   "ll_test_actuel": 1.82583,
+   "ll_test_appris": 1.82615,
+   "ll_test_brut": 1.82663
+  }
+ },
+ "lambda_harville": {
+  "PLAT": {
+   "courses_test": 2738,
+   "actuel": 0.91,
+   "appris": 0.82,
+   "ll_test_actuel": 1.92932,
+   "ll_test_appris": 1.92561,
+   "ll_test_harville_1": 1.93803
+  },
+  "TROT": {
+   "courses_test": 3444,
+   "actuel": 0.8,
+   "appris": 0.734,
+   "ll_test_actuel": 2.00815,
+   "ll_test_appris": 2.00529,
+   "ll_test_harville_1": 2.04403
+  },
+  "OBSTACLE": {
+   "courses_test": 566,
+   "actuel": 1.0,
+   "appris": 0.807,
+   "ll_test_actuel": 1.789,
+   "ll_test_appris": 1.78496,
+   "ll_test_harville_1": 1.789
+  }
+ },
+ "mouvement_cote": {
+  "actuel": {
+   "baisse_plus_40pct": 2.16,
+   "baisse_20_40pct": 1.47,
+   "baisse_5_20pct": 1.16,
+   "stable_5pct": 1.0,
+   "hausse_5_20pct": 0.87,
+   "hausse_20_40pct": 0.75,
+   "hausse_40_100pct": 0.55,
+   "hausse_plus_100pct": 0.27
+  },
+  "appris": {
+   "baisse_plus_40pct": 2.49,
+   "baisse_20_40pct": 1.6,
+   "baisse_5_20pct": 1.2,
+   "stable_5pct": 1.0,
+   "hausse_5_20pct": 0.91,
+   "hausse_20_40pct": 0.79,
+   "hausse_40_100pct": 0.58,
+   "hausse_plus_100pct": 0.29
+  },
+  "ll_test_matin_seul": 1.97966,
+  "ll_test_actuel": 1.87433,
+  "ll_test_appris": 1.87386,
+  "ll_test_cote_depart": 1.86377
+ },
+ "depart_v2": {
+  "ll_test_actuel": 1.85994,
+  "ll_test_reappris": 1.85993,
+  "ll_test_marche": 1.8672,
+  "gagnants_actuel": 0.3416,
+  "gagnants_marche": 0.3392,
+  "ecart_max_coef": 0.0001
+ },
+ "matin": {
+  "ll_test_marche_matin": 1.97966,
+  "ll_test_actuel": 1.96186,
+  "ll_test_reappris": 1.96183,
+  "ecart_max_coef": 0.0073
+ },
+ "criteres": {
+  "PLAT": {
+   "courses_test": 2753,
+   "coefficients": {
+    "classe": 0.298,
+    "forme": 0.228,
+    "regularite": 0.1,
+    "age": -0.083,
+    "jockey": 0.169,
+    "entraineur": 0.151,
+    "poids": 0.042,
+    "corde": -0.037
+   },
+   "ll_hasard": 2.2919,
+   "ll_criteres_seuls": 2.1327,
+   "gagnants_criteres": 0.2208,
+   "ll_matin": 2.0406,
+   "ll_benter_matin": 2.0272,
+   "poids_benter_matin": [
+    0.807,
+    0.305
+   ],
+   "ll_depart": 1.9224,
+   "ll_benter_depart": 1.9214,
+   "poids_benter_depart": [
+    1.041,
+    -0.104
+   ],
+   "gagnants_matin": 0.2739,
+   "gagnants_depart": 0.3069
+  },
+  "TROT": {
+   "courses_test": 3453,
+   "coefficients": {
+    "classe": 0.275,
+    "forme": 0.265,
+    "regularite": 0.132,
+    "age": -0.277,
+    "jockey": 0.327,
+    "entraineur": 0.171
+   },
+   "ll_hasard": 2.461,
+   "ll_criteres_seuls": 2.1409,
+   "gagnants_criteres": 0.2592,
+   "ll_matin": 1.9414,
+   "ll_benter_matin": 1.934,
+   "poids_benter_matin": [
+    0.862,
+    0.211
+   ],
+   "ll_depart": 1.8233,
+   "ll_benter_depart": 1.8232,
+   "poids_benter_depart": [
+    1.016,
+    -0.007
+   ],
+   "gagnants_matin": 0.3348,
+   "gagnants_depart": 0.3661
+  },
+  "OBSTACLE": {
+   "courses_test": 566,
+   "coefficients": {
+    "classe": 0.45,
+    "forme": 0.172,
+    "regularite": 0.038,
+    "age": -0.052,
+    "jockey": 0.205,
+    "entraineur": 0.206
+   },
+   "ll_hasard": 2.1813,
+   "ll_criteres_seuls": 2.0036,
+   "gagnants_criteres": 0.2739,
+   "ll_matin": 1.9167,
+   "ll_benter_matin": 1.9046,
+   "poids_benter_matin": [
+    0.805,
+    0.284
+   ],
+   "ll_depart": 1.8258,
+   "ll_benter_depart": 1.8259,
+   "poids_benter_depart": [
+    1.035,
+    -0.021
+   ],
+   "gagnants_matin": 0.3145,
+   "gagnants_depart": 0.3322
+  }
+ },
+ "rendement": {
+  "tranche": [
+   {
+    "tranche": "(1, 2]",
+    "partants_test": 1494.0,
+    "gagnants_test": 0.5187,
+    "rendement_test": -0.1206,
+    "partants_app": 4240.0,
+    "gagnants_app": 0.5328,
+    "rendement_app": -0.0989
+   },
+   {
+    "tranche": "(12, 20]",
+    "partants_test": 13645.0,
+    "gagnants_test": 0.0525,
+    "rendement_test": -0.1708,
+    "partants_app": 39918.0,
+    "gagnants_app": 0.0496,
+    "rendement_app": -0.2165
+   },
+   {
+    "tranche": "(2, 3]",
+    "partants_test": 3654.0,
+    "gagnants_test": 0.3473,
+    "rendement_test": -0.1136,
+    "partants_app": 9817.0,
+    "gagnants_app": 0.3588,
+    "rendement_app": -0.083
+   },
+   {
+    "tranche": "(20, 40]",
+    "partants_test": 16439.0,
+    "gagnants_test": 0.0264,
+    "rendement_test": -0.263,
+    "partants_app": 47777.0,
+    "gagnants_app": 0.0273,
+    "rendement_app": -0.2451
+   },
+   {
+    "tranche": "(3, 5]",
+    "partants_test": 9130.0,
+    "gagnants_test": 0.2194,
+    "rendement_test": -0.134,
+    "partants_app": 25491.0,
+    "gagnants_app": 0.2172,
+    "rendement_app": -0.1405
+   },
+   {
+    "tranche": "(40, 1000]",
+    "partants_test": 21753.0,
+    "gagnants_test": 0.0084,
+    "rendement_test": -0.4469,
+    "partants_app": 61514.0,
+    "gagnants_app": 0.0087,
+    "rendement_app": -0.4086
+   },
+   {
+    "tranche": "(5, 8]",
+    "partants_test": 11345.0,
+    "gagnants_test": 0.1367,
+    "rendement_test": -0.1268,
+    "partants_app": 34110.0,
+    "gagnants_app": 0.1327,
+    "rendement_app": -0.1524
+   },
+   {
+    "tranche": "(8, 12]",
+    "partants_test": 13722.0,
+    "gagnants_test": 0.0827,
+    "rendement_test": -0.1777,
+    "partants_app": 41933.0,
+    "gagnants_app": 0.0795,
+    "rendement_app": -0.2129
+   }
+  ],
+  "fam": [
+   {
+    "fam": "OBSTACLE",
+    "partants_test": 5707.0,
+    "gagnants_test": 0.1095,
+    "rendement_test": -0.2129,
+    "partants_app": 20716.0,
+    "gagnants_app": 0.1019,
+    "rendement_app": -0.1892
+   },
+   {
+    "fam": "PLAT",
+    "partants_test": 31021.0,
+    "gagnants_test": 0.0956,
+    "rendement_test": -0.2208,
+    "partants_app": 86891.0,
+    "gagnants_app": 0.0919,
+    "rendement_app": -0.2291
+   },
+   {
+    "fam": "TROT",
+    "partants_test": 54454.0,
+    "gagnants_test": 0.0822,
+    "rendement_test": -0.2572,
+    "partants_app": 157193.0,
+    "gagnants_app": 0.0821,
+    "rendement_app": -0.2583
+   }
+  ],
+  "hippodrome": [
+   {
+    "hippodrome": "AGEN LA GARENNE",
+    "partants_test": 922.0,
+    "gagnants_test": 0.0857,
+    "rendement_test": 0.1136,
+    "partants_app": 3809.0,
+    "gagnants_app": 0.0816,
+    "rendement_app": -0.1583
+   },
+   {
+    "hippodrome": "AIX LES BAINS",
+    "partants_test": 764.0,
+    "gagnants_test": 0.0955,
+    "rendement_test": -0.2754,
+    "partants_app": 796.0,
+    "gagnants_app": 0.0955,
+    "rendement_app": -0.1823
+   },
+   {
+    "hippodrome": "AMIENS",
+    "partants_test": 1390.0,
+    "gagnants_test": 0.0827,
+    "rendement_test": -0.1268,
+    "partants_app": 2959.0,
+    "gagnants_app": 0.0811,
+    "rendement_app": -0.0706
+   },
+   {
+    "hippodrome": "ANGERS",
+    "partants_test": 885.0,
+    "gagnants_test": 0.0847,
+    "rendement_test": -0.1733,
+    "partants_app": 3242.0,
+    "gagnants_app": 0.0833,
+    "rendement_app": -0.1748
+   },
+   {
+    "hippodrome": "ARGENTAN",
+    "partants_test": 670.0,
+    "gagnants_test": 0.0791,
+    "rendement_test": -0.4279,
+    "partants_app": 3502.0,
+    "gagnants_app": 0.0771,
+    "rendement_app": -0.2603
+   },
+   {
+    "hippodrome": "ASCOT",
+    "partants_test": 404.0,
+    "gagnants_test": 0.0644,
+    "rendement_test": -0.1807,
+    "partants_app": 386.0,
+    "gagnants_app": 0.0674,
+    "rendement_app": -0.1744
+   },
+   {
+    "hippodrome": "AUTEUIL",
+    "partants_test": 1413.0,
+    "gagnants_test": 0.0913,
+    "rendement_test": -0.1676,
+    "partants_app": 4730.0,
+    "gagnants_app": 0.0932,
+    "rendement_app": -0.1608
+   },
+   {
+    "hippodrome": "AVENCHES",
+    "partants_test": 802.0,
+    "gagnants_test": 0.1135,
+    "rendement_test": -0.2453,
+    "partants_app": 1608.0,
+    "gagnants_app": 0.1188,
+    "rendement_app": -0.3207
+   },
+   {
+    "hippodrome": "BADEN-BADEN",
+    "partants_test": 253.0,
+    "gagnants_test": 0.0949,
+    "rendement_test": -0.0229,
+    "partants_app": 269.0,
+    "gagnants_app": 0.1041,
+    "rendement_app": -0.1734
+   },
+   {
+    "hippodrome": "BADEN-VIENNE",
+    "partants_test": 263.0,
+    "gagnants_test": 0.1217,
+    "rendement_test": -0.2471,
+    "partants_app": 220.0,
+    "gagnants_app": 0.1273,
+    "rendement_app": -0.4009
+   },
+   {
+    "hippodrome": "BEAUMONT DE LOMAGNE",
+    "partants_test": 852.0,
+    "gagnants_test": 0.0751,
+    "rendement_test": -0.1229,
+    "partants_app": 2296.0,
+    "gagnants_app": 0.0767,
+    "rendement_app": -0.2432
+   },
+   {
+    "hippodrome": "BORELY",
+    "partants_test": 1536.0,
+    "gagnants_test": 0.0911,
+    "rendement_test": -0.2159,
+    "partants_app": 4854.0,
+    "gagnants_app": 0.0894,
+    "rendement_app": -0.2068
+   },
+   {
+    "hippodrome": "CABOURG",
+    "partants_test": 2738.0,
+    "gagnants_test": 0.0756,
+    "rendement_test": -0.2588,
+    "partants_app": 3523.0,
+    "gagnants_app": 0.0755,
+    "rendement_app": -0.1632
+   },
+   {
+    "hippodrome": "CAEN",
+    "partants_test": 1173.0,
+    "gagnants_test": 0.0759,
+    "rendement_test": -0.1958,
+    "partants_app": 4496.0,
+    "gagnants_app": 0.0754,
+    "rendement_app": -0.3826
+   },
+   {
+    "hippodrome": "CAGNES/MER",
+    "partants_test": 1577.0,
+    "gagnants_test": 0.0945,
+    "rendement_test": -0.1289,
+    "partants_app": 12103.0,
+    "gagnants_app": 0.0883,
+    "rendement_app": -0.2267
+   },
+   {
+    "hippodrome": "CASABLANCA",
+    "partants_test": 641.0,
+    "gagnants_test": 0.0936,
+    "rendement_test": -0.1694,
+    "partants_app": 1587.0,
+    "gagnants_app": 0.0807,
+    "rendement_app": -0.1778
+   },
+   {
+    "hippodrome": "CAVAILLON",
+    "partants_test": 229.0,
+    "gagnants_test": 0.1048,
+    "rendement_test": -0.3734,
+    "partants_app": 976.0,
+    "gagnants_app": 0.0984,
+    "rendement_app": -0.2698
+   },
+   {
+    "hippodrome": "CHANTILLY",
+    "partants_test": 2026.0,
+    "gagnants_test": 0.0918,
+    "rendement_test": -0.2308,
+    "partants_app": 8370.0,
+    "gagnants_app": 0.0824,
+    "rendement_app": -0.2354
+   },
+   {
+    "hippodrome": "CHARTRES",
+    "partants_test": 798.0,
+    "gagnants_test": 0.0815,
+    "rendement_test": -0.2476,
+    "partants_app": 1936.0,
+    "gagnants_app": 0.0811,
+    "rendement_app": -0.3043
+   },
+   {
+    "hippodrome": "CHATEAUBRIANT",
+    "partants_test": 838.0,
+    "gagnants_test": 0.08,
+    "rendement_test": -0.387,
+    "partants_app": 2004.0,
+    "gagnants_app": 0.0788,
+    "rendement_app": -0.3443
+   },
+   {
+    "hippodrome": "CHATELAILLON",
+    "partants_test": 485.0,
+    "gagnants_test": 0.0969,
+    "rendement_test": 0.107,
+    "partants_app": 1255.0,
+    "gagnants_app": 0.0869,
+    "rendement_app": -0.317
+   },
+   {
+    "hippodrome": "CHERBOURG",
+    "partants_test": 602.0,
+    "gagnants_test": 0.0698,
+    "rendement_test": -0.4296,
+    "partants_app": 1650.0,
+    "gagnants_app": 0.0752,
+    "rendement_app": -0.1199
+   },
+   {
+    "hippodrome": "CHOLET",
+    "partants_test": 489.0,
+    "gagnants_test": 0.0838,
+    "rendement_test": -0.372,
+    "partants_app": 1541.0,
+    "gagnants_app": 0.0792,
+    "rendement_app": -0.4157
+   },
+   {
+    "hippodrome": "CLAIREFONTAINE",
+    "partants_test": 1808.0,
+    "gagnants_test": 0.0946,
+    "rendement_test": -0.0289,
+    "partants_app": 2057.0,
+    "gagnants_app": 0.087,
+    "rendement_app": -0.267
+   },
+   {
+    "hippodrome": "COMPIEGNE",
+    "partants_test": 1430.0,
+    "gagnants_test": 0.0902,
+    "rendement_test": -0.3319,
+    "partants_app": 4125.0,
+    "gagnants_app": 0.0914,
+    "rendement_app": -0.2631
+   },
+   {
+    "hippodrome": "CORDEMAIS",
+    "partants_test": 223.0,
+    "gagnants_test": 0.0762,
+    "rendement_test": -0.6386,
+    "partants_app": 1389.0,
+    "gagnants_app": 0.0785,
+    "rendement_app": -0.2863
+   },
+   {
+    "hippodrome": "CRAON",
+    "partants_test": 832.0,
+    "gagnants_test": 0.0817,
+    "rendement_test": -0.1018,
+    "partants_app": 976.0,
+    "gagnants_app": 0.082,
+    "rendement_app": -0.4744
+   },
+   {
+    "hippodrome": "DAX",
+    "partants_test": 603.0,
+    "gagnants_test": 0.1111,
+    "rendement_test": -0.303,
+    "partants_app": 959.0,
+    "gagnants_app": 0.1064,
+    "rendement_app": -0.2165
+   },
+   {
+    "hippodrome": "DEAUVILLE",
+    "partants_test": 3417.0,
+    "gagnants_test": 0.0887,
+    "rendement_test": -0.2249,
+    "partants_app": 7299.0,
+    "gagnants_app": 0.0797,
+    "rendement_app": -0.2014
+   },
+   {
+    "hippodrome": "DIEPPE",
+    "partants_test": 1306.0,
+    "gagnants_test": 0.0949,
+    "rendement_test": -0.1884,
+    "partants_app": 1483.0,
+    "gagnants_app": 0.0931,
+    "rendement_app": -0.2742
+   },
+   {
+    "hippodrome": "DIVONNE LES BAINS",
+    "partants_test": 424.0,
+    "gagnants_test": 0.0825,
+    "rendement_test": -0.3205,
+    "partants_app": 404.0,
+    "gagnants_app": 0.0866,
+    "rendement_app": -0.3183
+   },
+   {
+    "hippodrome": "DUINDIGT",
+    "partants_test": 269.0,
+    "gagnants_test": 0.1152,
+    "rendement_test": -0.484,
+    "partants_app": 507.0,
+    "gagnants_app": 0.1045,
+    "rendement_app": -0.3574
+   },
+   {
+    "hippodrome": "ENGHIEN",
+    "partants_test": 3183.0,
+    "gagnants_test": 0.0848,
+    "rendement_test": -0.3227,
+    "partants_app": 4655.0,
+    "gagnants_app": 0.0825,
+    "rendement_app": -0.2388
+   },
+   {
+    "hippodrome": "FEURS",
+    "partants_test": 651.0,
+    "gagnants_test": 0.0876,
+    "rendement_test": -0.3641,
+    "partants_app": 1168.0,
+    "gagnants_app": 0.0779,
+    "rendement_app": -0.3495
+   },
+   {
+    "hippodrome": "FONTAINEBLEAU",
+    "partants_test": 874.0,
+    "gagnants_test": 0.0961,
+    "rendement_test": -0.2589,
+    "partants_app": 3309.0,
+    "gagnants_app": 0.0904,
+    "rendement_app": -0.3018
+   },
+   {
+    "hippodrome": "GELSENKIRCHEN",
+    "partants_test": 241.0,
+    "gagnants_test": 0.0913,
+    "rendement_test": -0.5137,
+    "partants_app": 1067.0,
+    "gagnants_app": 0.105,
+    "rendement_app": -0.4813
+   },
+   {
+    "hippodrome": "GRAIGNES",
+    "partants_test": 1443.0,
+    "gagnants_test": 0.079,
+    "rendement_test": -0.1766,
+    "partants_app": 4690.0,
+    "gagnants_app": 0.0789,
+    "rendement_app": -0.2479
+   },
+   {
+    "hippodrome": "HAPPY VALLEY",
+    "partants_test": 285.0,
+    "gagnants_test": 0.0842,
+    "rendement_test": -0.2611,
+    "partants_app": 1164.0,
+    "gagnants_app": 0.0868,
+    "rendement_app": -0.2328
+   },
+   {
+    "hippodrome": "HYERES",
+    "partants_test": 1028.0,
+    "gagnants_test": 0.0953,
+    "rendement_test": -0.3904,
+    "partants_app": 1884.0,
+    "gagnants_app": 0.0966,
+    "rendement_app": -0.2334
+   },
+   {
+    "hippodrome": "JARLSBERG",
+    "partants_test": 263.0,
+    "gagnants_test": 0.1027,
+    "rendement_test": -0.2411,
+    "partants_app": 575.0,
+    "gagnants_app": 0.0991,
+    "rendement_app": -0.3619
+   },
+   {
+    "hippodrome": "KEMPTON PARK",
+    "partants_test": 537.0,
+    "gagnants_test": 0.0968,
+    "rendement_test": -0.4056,
+    "partants_app": 1687.0,
+    "gagnants_app": 0.1073,
+    "rendement_app": -0.3436
+   },
+   {
+    "hippodrome": "KRIEAU (VIENNE)",
+    "partants_test": 301.0,
+    "gagnants_test": 0.0997,
+    "rendement_test": -0.5203,
+    "partants_app": 1090.0,
+    "gagnants_app": 0.1092,
+    "rendement_app": -0.2186
+   },
+   {
+    "hippodrome": "LA CAPELLE",
+    "partants_test": 1397.0,
+    "gagnants_test": 0.078,
+    "rendement_test": -0.3321,
+    "partants_app": 2677.0,
+    "gagnants_app": 0.0799,
+    "rendement_app": -0.1488
+   },
+   {
+    "hippodrome": "LA CEPIERE",
+    "partants_test": 1969.0,
+    "gagnants_test": 0.0874,
+    "rendement_test": -0.3838,
+    "partants_app": 5997.0,
+    "gagnants_app": 0.0884,
+    "rendement_app": -0.1852
+   },
+   {
+    "hippodrome": "LA TESTE",
+    "partants_test": 894.0,
+    "gagnants_test": 0.1029,
+    "rendement_test": -0.2322,
+    "partants_app": 1926.0,
+    "gagnants_app": 0.0971,
+    "rendement_app": -0.2227
+   },
+   {
+    "hippodrome": "LAVAL",
+    "partants_test": 1645.0,
+    "gagnants_test": 0.0748,
+    "rendement_test": -0.4141,
+    "partants_app": 3926.0,
+    "gagnants_app": 0.0734,
+    "rendement_app": -0.2757
+   },
+   {
+    "hippodrome": "LE BOUSCAT",
+    "partants_test": 874.0,
+    "gagnants_test": 0.0938,
+    "rendement_test": -0.228,
+    "partants_app": 4270.0,
+    "gagnants_app": 0.0857,
+    "rendement_app": -0.1927
+   },
+   {
+    "hippodrome": "LE CROISE LAROCHE",
+    "partants_test": 998.0,
+    "gagnants_test": 0.0762,
+    "rendement_test": -0.3729,
+    "partants_app": 4292.0,
+    "gagnants_app": 0.0797,
+    "rendement_app": -0.0987
+   },
+   {
+    "hippodrome": "LE LION D'ANGERS",
+    "partants_test": 530.0,
+    "gagnants_test": 0.1038,
+    "rendement_test": -0.2357,
+    "partants_app": 1359.0,
+    "gagnants_app": 0.0957,
+    "rendement_app": -0.2974
+   },
+   {
+    "hippodrome": "LE MANS",
+    "partants_test": 666.0,
+    "gagnants_test": 0.0826,
+    "rendement_test": -0.315,
+    "partants_app": 2030.0,
+    "gagnants_app": 0.0793,
+    "rendement_app": -0.2374
+   },
+   {
+    "hippodrome": "LE MONT SAINT MICHEL",
+    "partants_test": 441.0,
+    "gagnants_test": 0.0771,
+    "rendement_test": -0.1481,
+    "partants_app": 1690.0,
+    "gagnants_app": 0.074,
+    "rendement_app": -0.1608
+   },
+   {
+    "hippodrome": "LES SABLES D OLONNE",
+    "partants_test": 1775.0,
+    "gagnants_test": 0.0817,
+    "rendement_test": -0.2553,
+    "partants_app": 1929.0,
+    "gagnants_app": 0.0819,
+    "rendement_app": -0.3805
+   },
+   {
+    "hippodrome": "LIGNIERES",
+    "partants_test": 216.0,
+    "gagnants_test": 0.0833,
+    "rendement_test": -0.2042,
+    "partants_app": 414.0,
+    "gagnants_app": 0.0966,
+    "rendement_app": -0.3254
+   },
+   {
+    "hippodrome": "LISIEUX",
+    "partants_test": 916.0,
+    "gagnants_test": 0.0786,
+    "rendement_test": -0.1662,
+    "partants_app": 1740.0,
+    "gagnants_app": 0.0707,
+    "rendement_app": -0.1554
+   },
+   {
+    "hippodrome": "LYON LA SOIE",
+    "partants_test": 707.0,
+    "gagnants_test": 0.0962,
+    "rendement_test": -0.1072,
+    "partants_app": 4289.0,
+    "gagnants_app": 0.0891,
+    "rendement_app": -0.2734
+   },
+   {
+    "hippodrome": "LYON-PARILLY",
+    "partants_test": 1765.0,
+    "gagnants_test": 0.0992,
+    "rendement_test": -0.294,
+    "partants_app": 5123.0,
+    "gagnants_app": 0.0906,
+    "rendement_app": -0.1817
+   },
+   {
+    "hippodrome": "MARONAS",
+    "partants_test": 205.0,
+    "gagnants_test": 0.0927,
+    "rendement_test": -0.3746,
+    "partants_app": 869.0,
+    "gagnants_app": 0.1024,
+    "rendement_app": -0.2746
+   },
+   {
+    "hippodrome": "MAUQUENCHY",
+    "partants_test": 1015.0,
+    "gagnants_test": 0.0739,
+    "rendement_test": -0.2876,
+    "partants_app": 3111.0,
+    "gagnants_app": 0.0755,
+    "rendement_app": -0.3552
+   },
+   {
+    "hippodrome": "MAURE DE BRETAGNE",
+    "partants_test": 254.0,
+    "gagnants_test": 0.0906,
+    "rendement_test": 0.0114,
+    "partants_app": 1537.0,
+    "gagnants_app": 0.0826,
+    "rendement_app": -0.2928
+   },
+   {
+    "hippodrome": "MESLAY DU MAINE",
+    "partants_test": 445.0,
+    "gagnants_test": 0.0899,
+    "rendement_test": 0.1425,
+    "partants_app": 1837.0,
+    "gagnants_app": 0.0789,
+    "rendement_app": -0.2192
+   },
+   {
+    "hippodrome": "MONS (GHLIN)",
+    "partants_test": 871.0,
+    "gagnants_test": 0.085,
+    "rendement_test": -0.1628,
+    "partants_app": 4711.0,
+    "gagnants_app": 0.0936,
+    "rendement_app": -0.3149
+   },
+   {
+    "hippodrome": "MONT DE MARSAN",
+    "partants_test": 389.0,
+    "gagnants_test": 0.1234,
+    "rendement_test": -0.3013,
+    "partants_app": 1287.0,
+    "gagnants_app": 0.1049,
+    "rendement_app": -0.0487
+   },
+   {
+    "hippodrome": "MOULINS",
+    "partants_test": 324.0,
+    "gagnants_test": 0.1173,
+    "rendement_test": -0.1127,
+    "partants_app": 1221.0,
+    "gagnants_app": 0.1016,
+    "rendement_app": -0.1563
+   },
+   {
+    "hippodrome": "MUNICH-DAGLFING",
+    "partants_test": 224.0,
+    "gagnants_test": 0.1027,
+    "rendement_test": -0.3312,
+    "partants_app": 468.0,
+    "gagnants_app": 0.1111,
+    "rendement_app": -0.4887
+   },
+   {
+    "hippodrome": "NANCY-BRABOIS",
+    "partants_test": 612.0,
+    "gagnants_test": 0.0948,
+    "rendement_test": -0.3237,
+    "partants_app": 1783.0,
+    "gagnants_app": 0.0903,
+    "rendement_app": -0.1466
+   },
+   {
+    "hippodrome": "NANTES",
+    "partants_test": 1098.0,
+    "gagnants_test": 0.0865,
+    "rendement_test": -0.3135,
+    "partants_app": 3864.0,
+    "gagnants_app": 0.0854,
+    "rendement_app": -0.3389
+   },
+   {
+    "hippodrome": "PAU",
+    "partants_test": 372.0,
+    "gagnants_test": 0.086,
+    "rendement_test": -0.3191,
+    "partants_app": 4736.0,
+    "gagnants_app": 0.0944,
+    "rendement_app": -0.2236
+   },
+   {
+    "hippodrome": "PONT DE VIVAUX",
+    "partants_test": 982.0,
+    "gagnants_test": 0.0988,
+    "rendement_test": -0.0548,
+    "partants_app": 3747.0,
+    "gagnants_app": 0.0942,
+    "rendement_app": -0.2198
+   },
+   {
+    "hippodrome": "PORNICHET",
+    "partants_test": 1518.0,
+    "gagnants_test": 0.0797,
+    "rendement_test": -0.3443,
+    "partants_app": 3981.0,
+    "gagnants_app": 0.0826,
+    "rendement_app": -0.2559
+   },
+   {
+    "hippodrome": "ParisLongchamp",
+    "partants_test": 1466.0,
+    "gagnants_test": 0.0894,
+    "rendement_test": -0.1139,
+    "partants_app": 3887.0,
+    "gagnants_app": 0.09,
+    "rendement_app": -0.2295
+   },
+   {
+    "hippodrome": "RAMBOUILLET",
+    "partants_test": 579.0,
+    "gagnants_test": 0.0708,
+    "rendement_test": 0.0556,
+    "partants_app": 1549.0,
+    "gagnants_app": 0.071,
+    "rendement_app": -0.1039
+   },
+   {
+    "hippodrome": "REIMS",
+    "partants_test": 846.0,
+    "gagnants_test": 0.0816,
+    "rendement_test": -0.2022,
+    "partants_app": 2299.0,
+    "gagnants_app": 0.0879,
+    "rendement_app": -0.291
+   },
+   {
+    "hippodrome": "SAINT BRIEUC",
+    "partants_test": 402.0,
+    "gagnants_test": 0.0846,
+    "rendement_test": -0.0065,
+    "partants_app": 1741.0,
+    "gagnants_app": 0.0856,
+    "rendement_app": -0.3711
+   },
+   {
+    "hippodrome": "SAINT GALMIER",
+    "partants_test": 715.0,
+    "gagnants_test": 0.0783,
+    "rendement_test": -0.4024,
+    "partants_app": 1907.0,
+    "gagnants_app": 0.0808,
+    "rendement_app": -0.3083
+   },
+   {
+    "hippodrome": "SAINT MALO",
+    "partants_test": 807.0,
+    "gagnants_test": 0.0892,
+    "rendement_test": -0.2017,
+    "partants_app": 1627.0,
+    "gagnants_app": 0.0824,
+    "rendement_app": -0.2462
+   },
+   {
+    "hippodrome": "SAINT-CLOUD",
+    "partants_test": 1474.0,
+    "gagnants_test": 0.0896,
+    "rendement_test": -0.3358,
+    "partants_app": 4661.0,
+    "gagnants_app": 0.0871,
+    "rendement_app": -0.1884
+   },
+   {
+    "hippodrome": "SALON DE PROVENCE",
+    "partants_test": 775.0,
+    "gagnants_test": 0.089,
+    "rendement_test": -0.0821,
+    "partants_app": 1662.0,
+    "gagnants_app": 0.0903,
+    "rendement_app": -0.2605
+   },
+   {
+    "hippodrome": "SENONNES POUANCE",
+    "partants_test": 222.0,
+    "gagnants_test": 0.1081,
+    "rendement_test": -0.3892,
+    "partants_app": 613.0,
+    "gagnants_app": 0.0897,
+    "rendement_app": 0.1057
+   },
+   {
+    "hippodrome": "SHA TIN (HONG KONG)",
+    "partants_test": 802.0,
+    "gagnants_test": 0.0773,
+    "rendement_test": -0.2596,
+    "partants_app": 2675.0,
+    "gagnants_app": 0.0781,
+    "rendement_app": -0.3029
+   },
+   {
+    "hippodrome": "SON PARDO",
+    "partants_test": 742.0,
+    "gagnants_test": 0.1051,
+    "rendement_test": -0.3241,
+    "partants_app": 3998.0,
+    "gagnants_app": 0.0948,
+    "rendement_app": -0.3047
+   },
+   {
+    "hippodrome": "STRASBOURG",
+    "partants_test": 744.0,
+    "gagnants_test": 0.0941,
+    "rendement_test": -0.2622,
+    "partants_app": 2063.0,
+    "gagnants_app": 0.0877,
+    "rendement_app": -0.1401
+   },
+   {
+    "hippodrome": "STRAUBING",
+    "partants_test": 210.0,
+    "gagnants_test": 0.1095,
+    "rendement_test": -0.0133,
+    "partants_app": 722.0,
+    "gagnants_app": 0.115,
+    "rendement_app": -0.4137
+   },
+   {
+    "hippodrome": "TONGRES",
+    "partants_test": 330.0,
+    "gagnants_test": 0.0909,
+    "rendement_test": -0.2367,
+    "partants_app": 422.0,
+    "gagnants_app": 0.0853,
+    "rendement_app": -0.3962
+   },
+   {
+    "hippodrome": "VARIG ORKLA NORVEGE",
+    "partants_test": 200.0,
+    "gagnants_test": 0.095,
+    "rendement_test": 0.236,
+    "partants_app": 162.0,
+    "gagnants_app": 0.0926,
+    "rendement_app": 0.2056
+   },
+   {
+    "hippodrome": "VICHY",
+    "partants_test": 2627.0,
+    "gagnants_test": 0.0936,
+    "rendement_test": -0.2415,
+    "partants_app": 4271.0,
+    "gagnants_app": 0.0885,
+    "rendement_app": -0.1803
+   },
+   {
+    "hippodrome": "VINCENNES",
+    "partants_test": 6374.0,
+    "gagnants_test": 0.0788,
+    "rendement_test": -0.2774,
+    "partants_app": 24807.0,
+    "gagnants_app": 0.0811,
+    "rendement_app": -0.2901
+   },
+   {
+    "hippodrome": "VIRE",
+    "partants_test": 792.0,
+    "gagnants_test": 0.0745,
+    "rendement_test": 0.0486,
+    "partants_app": 2221.0,
+    "gagnants_app": 0.0702,
+    "rendement_app": -0.171
+   },
+   {
+    "hippodrome": "VITTEL",
+    "partants_test": 335.0,
+    "gagnants_test": 0.1134,
+    "rendement_test": -0.086,
+    "partants_app": 388.0,
+    "gagnants_app": 0.1005,
+    "rendement_app": -0.3028
+   },
+   {
+    "hippodrome": "WAREGEM",
+    "partants_test": 444.0,
+    "gagnants_test": 0.0946,
+    "rendement_test": -0.2016,
+    "partants_app": 637.0,
+    "gagnants_app": 0.0926,
+    "rendement_app": -0.4531
+   },
+   {
+    "hippodrome": "WOLVEGA",
+    "partants_test": 774.0,
+    "gagnants_test": 0.1034,
+    "rendement_test": -0.2649,
+    "partants_app": 2278.0,
+    "gagnants_app": 0.1133,
+    "rendement_app": -0.2599
+   },
+   {
+    "hippodrome": "WOLVERHAMPTON",
+    "partants_test": 374.0,
+    "gagnants_test": 0.1043,
+    "rendement_test": -0.3024,
+    "partants_app": 861.0,
+    "gagnants_app": 0.1196,
+    "rendement_app": -0.2949
+   }
+  ],
+  "discipline": [
+   {
+    "discipline": "ATTELE",
+    "partants_test": 48229.0,
+    "gagnants_test": 0.0818,
+    "rendement_test": -0.263,
+    "partants_app": 138951.0,
+    "gagnants_app": 0.0814,
+    "rendement_app": -0.2643
+   },
+   {
+    "discipline": "HAIE",
+    "partants_test": 3691.0,
+    "gagnants_test": 0.1013,
+    "rendement_test": -0.2171,
+    "partants_app": 12864.0,
+    "gagnants_app": 0.0939,
+    "rendement_app": -0.1906
+   },
+   {
+    "discipline": "MONTE",
+    "partants_test": 6225.0,
+    "gagnants_test": 0.0853,
+    "rendement_test": -0.2121,
+    "partants_app": 18242.0,
+    "gagnants_app": 0.087,
+    "rendement_app": -0.2127
+   },
+   {
+    "discipline": "PLAT",
+    "partants_test": 31021.0,
+    "gagnants_test": 0.0956,
+    "rendement_test": -0.2208,
+    "partants_app": 86891.0,
+    "gagnants_app": 0.0919,
+    "rendement_app": -0.2291
+   },
+   {
+    "discipline": "STEEPLECHASE",
+    "partants_test": 1822.0,
+    "gagnants_test": 0.1224,
+    "rendement_test": -0.192,
+    "partants_app": 6819.0,
+    "gagnants_app": 0.1126,
+    "rendement_app": -0.1918
+   }
+  ]
+ },
+ "poches_positives_test": [
+  {
+   "groupe": "hippodrome=AGEN LA GARENNE",
+   "partants_test": 922.0,
+   "rendement_test": 0.1136,
+   "partants_app": 3809.0,
+   "rendement_app": -0.1583
+  },
+  {
+   "groupe": "hippodrome=CHATELAILLON",
+   "partants_test": 485.0,
+   "rendement_test": 0.107,
+   "partants_app": 1255.0,
+   "rendement_app": -0.317
+  },
+  {
+   "groupe": "hippodrome=MAURE DE BRETAGNE",
+   "partants_test": 254.0,
+   "rendement_test": 0.0114,
+   "partants_app": 1537.0,
+   "rendement_app": -0.2928
+  },
+  {
+   "groupe": "hippodrome=MESLAY DU MAINE",
+   "partants_test": 445.0,
+   "rendement_test": 0.1425,
+   "partants_app": 1837.0,
+   "rendement_app": -0.2192
+  },
+  {
+   "groupe": "hippodrome=RAMBOUILLET",
+   "partants_test": 579.0,
+   "rendement_test": 0.0556,
+   "partants_app": 1549.0,
+   "rendement_app": -0.1039
+  },
+  {
+   "groupe": "hippodrome=VARIG ORKLA NORVEGE",
+   "partants_test": 200.0,
+   "rendement_test": 0.236,
+   "partants_app": 162.0,
+   "rendement_app": 0.2056
+  },
+  {
+   "groupe": "hippodrome=VIRE",
+   "partants_test": 792.0,
+   "rendement_test": 0.0486,
+   "partants_app": 2221.0,
+   "rendement_app": -0.171
+  }
+ ],
+ "rendement_global_test": {
+  "partants": 91182.0,
+  "gagnants": 0.0885,
+  "rendement": -0.242
+ }
+}
