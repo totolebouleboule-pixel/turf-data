@@ -6,8 +6,12 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-04,5,7,PRIX ICI NORMANDIE,"Combinaison 10 € gagnants 11-7-9 (6,70/1,70/1,60 €)",0.776,,0.92,,non joué (NE PAS JOUER au contrôle ; arrivée 8-10-9-4),0
 2026-12-05,6,1,PRIX DES NARCISSES,"Simple gagnant 5 ONYX DARK (indicatif, sans valeur, ✅ très sûr)",0.527,1.4,0.74,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-2-6-4, le 5 aurait gagné)",0
 2026-12-05,6,1,PRIX DES NARCISSES,"Combinaison 10 € gagnants 5-3-8 (7,80/1,10/1,10 €)",0.736,,0.80,,"non joué (NE PAS JOUER au contrôle ; arrivée 5-2-6-4, le 5 aurait gagné)",0
-2026-12-06,1,8,PRIX DE FECHAIN,"Simple gagnant 9 MAINTENANTOUJAMAIS (indicatif, sans valeur, ✅ très sûr)",0.568,1.4,0.80,0.5,,
-2026-12-06,1,2,PRIX SALON MER ET VIGNE (REGIONS-3 ANS),"Simple gagnant 12 NEBRASKA DE GINIER (indicatif, sans valeur)",0.490,1.7,0.83,0.5,,
-2026-12-06,4,3,PRIX MORGEX,"Simple gagnant 2 TEEN SPIRIT (indicatif, sans valeur)",0.451,1.7,0.77,0.5,,
-2026-12-06,1,8,PRIX DE FECHAIN,"Combinaison 10 € gagnants 9-7-3 (7,40/1,50/1,10 €)",0.834,,0.87,,,
-2026-12-06,1,9,PRIX DE MARENNES-OLERON,"Opportunité hors filtre éventuelle 16 L'ARCHANGE (seulement si cote ≤ 6,1 au départ, mise 0,5 × normale)",0.154,8.7,1.34,,,
+2026-12-06,1,8,PRIX DE FECHAIN,"Simple gagnant 9 MAINTENANTOUJAMAIS (indicatif, sans valeur, ✅ très sûr)",0.568,1.4,0.80,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-9-7-6, le 9 2e)",0
+2026-12-06,1,2,PRIX SALON MER ET VIGNE (REGIONS-3 ANS),"Simple gagnant 12 NEBRASKA DE GINIER (indicatif, sans valeur)",0.490,1.7,0.83,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-12-3-10, le 12 2e)",0
+2026-12-06,4,3,PRIX MORGEX,"Simple gagnant 2 TEEN SPIRIT (indicatif, sans valeur)",0.451,1.7,0.77,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-4-6-1, le 2 aurait gagné)",0
+2026-12-06,1,8,PRIX DE FECHAIN,"Combinaison 10 € gagnants 9-7-3 (7,40/1,50/1,10 €)",0.834,,0.87,,"non joué (NE PAS JOUER au contrôle ; arrivée 2-9-7-6, le 9 2e)",0
+2026-12-06,1,9,PRIX DE MARENNES-OLERON,"Opportunité hors filtre éventuelle 16 L'ARCHANGE (seulement si cote ≤ 6,1 au départ, mise 0,5 × normale)",0.154,8.7,1.34,,"non joué (NE PAS JOUER au contrôle ; arrivée 13-4-14-16, le 16 4e)",0
+2026-12-07,4,7,PRIX LA COMBATTANTE,"Simple gagnant 4 NINA'S VICTORIA (indicatif, sans valeur, ✅ très sûr)",0.635,1.4,0.89,0.5,,
+2026-12-07,6,3,PRIX DE POGGIBONSI (GR A),"Simple gagnant 8 MUVRINI (indicatif, sans valeur, ✅ très sûr)",0.499,1.8,0.90,0.5,,
+2026-12-07,1,2,PRIX DE GEX,"Simple gagnant 12 OURAGAN DE BEYLEV (indicatif, sans valeur)",0.439,2.1,0.92,0.5,,
+2026-12-07,4,7,PRIX LA COMBATTANTE,"Combinaison 10 € gagnants 4-3 (7,80/2,20 €)",0.811,,0.88,,,
