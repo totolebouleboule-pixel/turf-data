@@ -15,7 +15,11 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-07,6,3,PRIX DE POGGIBONSI (GR A),"Simple gagnant 8 MUVRINI (indicatif, sans valeur, ✅ très sûr)",0.499,1.8,0.90,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-4-1-2, le 8 non placé)",0
 2026-12-07,1,2,PRIX DE GEX,"Simple gagnant 12 OURAGAN DE BEYLEV (indicatif, sans valeur)",0.439,2.1,0.92,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 12-9-8-3, le 12 aurait gagné)",0
 2026-12-07,4,7,PRIX LA COMBATTANTE,"Combinaison 10 € gagnants 4-3 (7,80/2,20 €)",0.811,,0.88,,"non joué (NE PAS JOUER au contrôle ; arrivée 6-4-1-7, le 4 2e)",0
-2026-12-08,5,2,PRIX DE LA SAMBUC,"Simple gagnant 9 JILANZA DU MOULIN (indicatif, sans valeur, ✅ très sûr)",0.650,1.2,0.78,0.5,,
-2026-12-08,5,2,PRIX DE LA SAMBUC,Simple gagnant 4 KRAKITO BELLO (valeur),0.116,11,1.28,0.5,,
-2026-12-08,2,8,PRIX COLONEL BEAUJEAN - CHALLENGE DE L'OBSTACLE EQUINAXY,"Simple gagnant 3 BEAU CHARENTAIS (indicatif, sans valeur)",0.491,1.6,0.79,0.5,,
-2026-12-08,2,1,PRIX DU FER A CHEVAL,"Combinaison 10 € gagnants 1-9-4-5 (5,50/2,50/1,20/0,80 €)",0.810,,0.85,,,
+2026-12-08,5,2,PRIX DE LA SAMBUC,"Simple gagnant 9 JILANZA DU MOULIN (indicatif, sans valeur, ✅ très sûr)",0.650,1.2,0.78,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-8-2-9, le 9 4e)",0
+2026-12-08,5,2,PRIX DE LA SAMBUC,Simple gagnant 4 KRAKITO BELLO (valeur),0.116,11,1.28,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-8-2-9, le 4 5e)",0
+2026-12-08,2,8,PRIX COLONEL BEAUJEAN - CHALLENGE DE L'OBSTACLE EQUINAXY,"Simple gagnant 3 BEAU CHARENTAIS (indicatif, sans valeur)",0.491,1.6,0.79,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-1-9-4, le 3 non placé)",0
+2026-12-08,2,1,PRIX DU FER A CHEVAL,"Combinaison 10 € gagnants 1-9-4-5 (5,50/2,50/1,20/0,80 €)",0.810,,0.85,,"gagné (JOUER au contrôle ; arrivée 1-8-9-4, le 1 gagne : 5,50 € × 1,9 = 10,45 € pour 10 €)",+0.45 €
+2026-12-09,4,8,PRIX DE LA PLAINE DES MAURES,"Simple gagnant 4 LE DIABLE BLANC (indicatif, sans valeur, ✅ très sûr)",0.516,1.5,0.77,0.5,,
+2026-12-09,2,5,PRIX CHATEAU DE PAU,"Simple gagnant 5 KANDY PARK (indicatif, sans valeur)",0.360,2.3,0.83,0.5,,
+2026-12-09,2,4,PRIX D'HASTINGUES,"Simple gagnant 3 MAGIE D'ESTRUVAL (indicatif, sans valeur)",0.358,2.4,0.86,0.5,,
+2026-12-09,4,8,PRIX DE LA PLAINE DES MAURES,"Combinaison 10 € gagnants 4-7-8 (6,90/1,80/1,30 €)",0.840,,0.86,,,
