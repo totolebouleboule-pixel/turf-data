@@ -23,7 +23,7 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-09,2,5,PRIX CHATEAU DE PAU,"Simple gagnant 5 KANDY PARK (indicatif, sans valeur)",0.360,2.3,0.83,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-3-7-8, le 5 aurait gagné)",0
 2026-12-09,2,4,PRIX D'HASTINGUES,"Simple gagnant 3 MAGIE D'ESTRUVAL (indicatif, sans valeur)",0.358,2.4,0.86,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-9-6-5, le 3 aurait gagné)",0
 2026-12-09,4,8,PRIX DE LA PLAINE DES MAURES,"Combinaison 10 € gagnants 4-7-8 (6,90/1,80/1,30 €)",0.840,,0.86,,"non joué (NE PAS JOUER au contrôle ; arrivée 6-2-9-1, perdue)",0
-2026-12-10,4,7,PRIX INTERMARCHE CARENTAN,"Simple gagnant 8 OTHELLO DU QUENNE (indicatif, sans valeur, ✅ très sûr)",0.535,1.4,0.75,0.5,,
-2026-12-10,1,2,PRIX DES GIROFLEES,"Simple gagnant 10 OVANILLA (indicatif, sans valeur, ✅ très sûr)",0.462,1.7,0.79,0.5,,
-2026-12-10,2,7,PRIX NINCK/PRIX M.E.D.I.A MESURES (PRIX RENE COUETIL),"Simple gagnant 3 ETONNANT (indicatif, sans valeur)",0.397,1.8,0.71,0.5,,
-2026-12-10,4,7,PRIX INTERMARCHE CARENTAN,"Combinaison 10 € gagnants 8-5-4 (7,40/1,60/1,00 €)",0.798,,0.83,,,
+2026-12-10,4,7,PRIX INTERMARCHE CARENTAN,"Simple gagnant 8 OTHELLO DU QUENNE (indicatif, sans valeur, ✅ très sûr)",0.535,1.4,0.75,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 8-5-1-3, aurait gagné)",0
+2026-12-10,1,2,PRIX DES GIROFLEES,"Simple gagnant 10 OVANILLA (indicatif, sans valeur, ✅ très sûr)",0.462,1.7,0.79,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-10-11-9, perdu)",0
+2026-12-10,2,7,PRIX NINCK/PRIX M.E.D.I.A MESURES (PRIX RENE COUETIL),"Simple gagnant 3 ETONNANT (indicatif, sans valeur)",0.397,1.8,0.71,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 4-2-3-6, perdu)",0
+2026-12-10,4,7,PRIX INTERMARCHE CARENTAN,"Combinaison 10 € gagnants 8-5-4 (7,40/1,60/1,00 €)",0.798,,0.83,,"non joué (NE PAS JOUER au contrôle ; arrivée 8-5-1-3, aurait gagné)",0
