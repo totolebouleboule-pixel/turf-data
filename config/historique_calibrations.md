@@ -293,3 +293,26 @@ Script : `scripts/recalibration_hebdo.py` (nouveau, à relancer chaque dimanche 
 - **Journal des paris** (03 → 06/12) : 12 propositions, 2 jouées (couplé 2-8 du 03/12 perdu, mise non notée ; simple 1 du 04/12 perdu, −0,5 u). Le contrôle avant départ a écarté les 8 autres (et l'opportunité du 06/12). Simples gagnants proposés : 2 gagnants sur 6 (06/12 d'après l'arrivée officielle, non encore noté au journal) pour 3,0 attendus par le modèle : écart dans le hasard.
 
 **Changement** : `couple.lambda_harville` PLAT 0,82 et TROT 0,73 (version 2026-12-06-recalibration). Rien d'autre : aucun critère ni aucune poche ne bat le marché sur la période de test.
+
+## 13/12/2026 — recalibration du dimanche
+
+Script : `scripts/recalibration_hebdo.py --ecrire-tables` (résultats : `journal/tests/recalibration_hebdo_2026-12-13.json`). Données : base + `data/quotidien/2026-12.csv` (02 → 12/12), 464 830 lignes (aucun doublon), 39 982 courses avec arrivée du 02/12/2024 au 12/12/2026 (trot 18 878, plat 18 171, obstacles 2 933). Apprentissage avant le 12/06/2026, test du 12/06 au 12/12/2026 (10 532 courses, dont 6 779 avec toutes les cotes).
+
+| Paramètre | Actuel → ré-appris | Test (logloss) | Décision |
+|---|---|---|---|
+| Exposant biais favori-outsider | PLAT 1,116 → 1,124 ; TROT 1,114 → 1,133 ; OBST. 1,064 → 1,093 | 1,92695 → 1,92708 ; 1,82434 → 1,82443 ; 1,81422 → 1,81427 (moins bon) | inchangé |
+| λ de Harville (2e) | PLAT 0,82 → 0,819 ; TROT 0,73 → 0,733 ; OBST. 1,0 → 0,806 | PLAT et TROT identiques ; OBST. 1,7864 → 1,7825 (604 courses, non significatif, 2e semaine de suite sur un test presque identique) | inchangé |
+| Mouvement de cote | baisse > 40 % 2,16 → 2,49 … | 1,8746 → 1,8739 (gain minime) ; la cote au départ fait mieux (1,8645) | inchangé |
+| Équation du départ v2 | écart max 0,0001 | 1,8601 = 1,8601 (marché 1,8679) ; 1er choix 34,2 % (marché 33,9 %) | inchangée |
+| Équation du matin | écart max 0,007 | 1,9638 → 1,9637 (marché du matin 1,9811) | inchangée |
+| Placé : Monte Carlo contre Harville (échantillon de 2 475 courses du test, 4 000 tirages) | — | PLAT 0,5112 → 0,5077 ; TROT 0,4872 → 0,4772 | Monte Carlo confirmé |
+
+- **Critères hors cote** (classe, forme, régularité, âge, jockey, entraîneur, + poids et corde en plat) : seuls, 1er choix gagnant 22 % (plat), 26 % (trot), 28 % (obstacles). Benter avec la cote du matin : plat 2,0440 → 2,0307, trot 1,9438 → 1,9369, obstacles 1,9130 → 1,9006 (déjà dans l'équation du matin) ; avec la cote au départ : poids des critères −0,10 à 0, aucun gain.
+- **Rendement réel d'un pari gagnant (test, cote au départ)** : −24,2 % sur 91 073 partants ; de −11 % (cote 2 à 3) à −45 % (cote > 40) ; plat −22 %, trot −26 %, obstacles −23 %. 6 hippodromes positifs au test (Agen, Châtelaillon, Maure-de-Bretagne, Meslay-du-Maine, Rambouillet, Varig Orkla), tous négatifs à l'apprentissage sauf Varig Orkla (162 puis 200 partants) : rien de confirmé.
+- **Composite expérimental** (403 courses du 02 au 12/12) : logloss marché 1,9212, équation officielle 1,9182, composite honnête 1,9192, triche 1,9221. Pas adopté (loin des 2 000 courses).
+- **Pistes à re-tester** et **cote de consensus** : 403 courses postérieures au 01/12 et 10 jours de relevés seulement : reporté.
+- **Contrôle avant départ** : en direct, 4 courses gardées sur 28 contrôlées (14 %), contre 27 % des courses filtrées sur la période de test (cote de référence → cote au départ ; favori gagnant 51 % si gardée, 38 % sinon ; rendement −6 % contre −16 %). Les refus en direct viennent surtout d'outsiders dont la cote chute de 60 à 90 % entre le relevé tôt le matin et le contrôle : la cote relevée tôt n'est peut-être pas la même que la cote de référence des données historiques. À surveiller.
+- Tables `config/jockeys_12mois.csv` (1 908 lignes) et `config/entraineurs_12mois.csv` (2 068 lignes) recalculées sur le 12/12/2025 → 12/12/2026.
+- **Journal des paris** (03 → 12/12, hors 13/12 en attente) : 32 propositions, 3 jouées (couplé 2-8 du 03/12 perdu, mise non notée ; simple 1 du 04/12 perdu −0,5 u ; combinaison du 08/12 gagnée, 10,45 € pour 10 €). Simples gagnants proposés : 7 gagnants sur 21 pour 9,8 attendus (écart −1,3 écart-type) ; dont « ✅ très sûr » : 2 sur 9 pour 5,0 attendus (−2 écarts-types, à surveiller, échantillon très petit). À la cote du matin, les 21 simples auraient rendu environ −37 %.
+
+**Changement** : aucun paramètre modifié (version 2026-12-13-recalibration, tables jockeys et entraîneurs mises à jour). Rien ne bat le marché sur la période de test.
