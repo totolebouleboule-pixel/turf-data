@@ -48,6 +48,10 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-16,2,5,PRIX DE LA VESUBIE,"Simple gagnant 3 THE JUDGE'S MOON (indicatif, sans valeur)",0.373,1.9,0.71,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 8-2-5-3, le 3 4e)",0
 2026-12-16,4,7,PRIX QUAI DES ARTS,"Simple gagnant 3 MY WAY (indicatif, sans valeur)",0.355,1.9,0.67,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-6-2, le 3 aurait gagné)",0
 2026-12-16,4,5,PRIX LA P'TITE CASQUETTE LA TURBALLE (PRIX DU BOIS JOLI),"Combinaison 10 € gagnants 2-10-9-5 (6,50/2,00/0,80/0,70 €)",0.798,,0.83,,"non joué (NE PAS JOUER au contrôle ; arrivée 5-9-2-8, aurait gagné via le 5)",0
-2026-12-17,4,1,PRIX DE MORTAGNE-AU-PERCHE,"Simple gagnant 11 INCREMENTAL (indicatif, sans valeur)",0.436,1.6,0.70,0.5,,
-2026-12-17,2,4,PRIX DE CASTELSARRASIN,"Opportunité hors filtre éventuelle 16 KIKI (seulement si cote ≤ 4,4 au départ, mise 0,5 × normale)",0.211,6.4,1.35,0.25,,
-2026-12-17,4,1,PRIX DE MORTAGNE-AU-PERCHE,"Combinaison 10 € gagnants 11-7-4-6 (6,90/1,20/1,10/0,80 €)",0.757,,0.83,,,
+2026-12-17,4,1,PRIX DE MORTAGNE-AU-PERCHE,"Simple gagnant 11 INCREMENTAL (indicatif, sans valeur)",0.436,1.6,0.70,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 7-10-4, le 11 6e)",0
+2026-12-17,2,4,PRIX DE CASTELSARRASIN,"Opportunité hors filtre éventuelle 16 KIKI (seulement si cote ≤ 4,4 au départ, mise 0,5 × normale)",0.211,6.4,1.35,0.25,"non joué (NE PAS JOUER au contrôle ; arrivée 10-14-2, le 16 5e)",0
+2026-12-17,4,1,PRIX DE MORTAGNE-AU-PERCHE,"Combinaison 10 € gagnants 11-7-4-6 (6,90/1,20/1,10/0,80 €)",0.757,,0.83,,"non joué (NE PAS JOUER au contrôle ; arrivée 7-10-4, aurait gagné via le 7)",0
+2026-12-18,2,1,PRIX CYBORG,"Simple gagnant 4 PERSUASIF (indicatif, sans valeur)",0.453,1.7,0.77,0.5,,
+2026-12-18,1,2,PRIX DU MERLERAULT,"Simple gagnant 6 FOREIGN MINISTER (indicatif, sans valeur)",0.403,1.7,0.69,0.5,,
+2026-12-18,2,3,PRIX DU COMTE DE NICE,Simple gagnant 7 QUONSTANTINE (valeur),0.175,7.0,1.23,0.5,,
+2026-12-18,2,1,PRIX CYBORG,"Combinaison 10 € gagnants 4-7-6-1 (6,00/1,80/1,10/1,10 €)",0.818,,0.84,,,
