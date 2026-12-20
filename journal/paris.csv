@@ -55,8 +55,12 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-18,1,2,PRIX DU MERLERAULT,"Simple gagnant 6 FOREIGN MINISTER (indicatif, sans valeur)",0.403,1.7,0.69,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 7-3-4-5, le 6 5e)",0
 2026-12-18,2,3,PRIX DU COMTE DE NICE,Simple gagnant 7 QUONSTANTINE (valeur),0.175,7.0,1.23,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 4-2-3-1, le 7 6e)",0
 2026-12-18,2,1,PRIX CYBORG,"Combinaison 10 € gagnants 4-7-6-1 (6,00/1,80/1,10/1,10 €)",0.818,,0.84,,"gagné (JOUER au contrôle ; arrivée 4-2-7 ; mises recalculées 6,30/1,70/1,40/0,60 € : 6,30 € × 2,00 = 12,60 € pour 10 €)",+2.60 €
-2026-12-19,1,2,PRIX EMMANUEL MARGOUTY,"Simple gagnant 11 OSSAU DU PRE (indicatif, sans valeur, ✅ très sûr)",0.499,1.6,0.80,0.5,,
-2026-12-19,3,3,PRIX DU SYNDICAT DES ELEVEURS DE CHEVAUX DE SANG DU S-O (PX D'OLORON),"Simple gagnant 1 NINA D'ANGE (indicatif, sans valeur, ✅ très sûr)",0.429,1.6,0.69,0.5,,
-2026-12-19,4,8,PRIX YVECRIQUE,Simple gagnant 4 MODELE ABSOLU (valeur),0.149,8.3,1.24,0.5,,
-2026-12-19,1,9,PRIX DE CAUMONT,"Opportunité hors filtre éventuelle 8 KIFF L'OSEILLE (seulement si cote ≤ 3,8 au départ, mise 0,5 × normale)",0.243,5.5,1.34,0.25,,
-2026-12-19,1,2,PRIX EMMANUEL MARGOUTY,"Combinaison 10 € gagnants 11-10-3 (7,20/1,40/1,40 €)",0.752,,0.86,,,
+2026-12-19,1,2,PRIX EMMANUEL MARGOUTY,"Simple gagnant 11 OSSAU DU PRE (indicatif, sans valeur, ✅ très sûr)",0.499,1.6,0.80,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 10-11-6-7, le 11 2e)",0
+2026-12-19,3,3,PRIX DU SYNDICAT DES ELEVEURS DE CHEVAUX DE SANG DU S-O (PX D'OLORON),"Simple gagnant 1 NINA D'ANGE (indicatif, sans valeur, ✅ très sûr)",0.429,1.6,0.69,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-7-3-6, le 1 non placé)",0
+2026-12-19,4,8,PRIX YVECRIQUE,Simple gagnant 4 MODELE ABSOLU (valeur),0.149,8.3,1.24,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 4-6-5-3, le 4 aurait gagné)",0
+2026-12-19,1,9,PRIX DE CAUMONT,"Opportunité hors filtre éventuelle 8 KIFF L'OSEILLE (seulement si cote ≤ 3,8 au départ, mise 0,5 × normale)",0.243,5.5,1.34,0.25,"non joué (NE PAS JOUER au contrôle ; arrivée 10-9-8-7, le 8 3e)",0
+2026-12-19,1,2,PRIX EMMANUEL MARGOUTY,"Combinaison 10 € gagnants 11-10-3 (7,20/1,40/1,40 €)",0.752,,0.86,,"non joué (NE PAS JOUER au contrôle ; arrivée 10-11-6-7, aurait gagné via le 10)",0
+2026-12-20,1,7,PRIX BILIBILI-CORNULIER RACES Q2,"Simple gagnant 11 LIONHEART (indicatif, sans valeur, ✅ très sûr)",0.5,1.6,0.8,0.5,,
+2026-12-20,1,5,PRIX JAG DE BELLOUET-CORNULIER RACES Q1,"Simple gagnant 10 MOUSTIK LA GOVELLE (indicatif, sans valeur, ✅ très sûr)",0.421,1.8,0.76,0.5,,
+2026-12-20,1,1,PRIX UNE DE MAI,"Simple gagnant 12 OLDHAM (indicatif, sans valeur)",0.356,2.3,0.82,0.5,,
+2026-12-20,1,7,PRIX BILIBILI-CORNULIER RACES Q2,"Combinaison 10 € gagnants 11-7-9 (6,80/1,80/1,40 €)",0.802,,0.87,,,
