@@ -316,3 +316,26 @@ Script : `scripts/recalibration_hebdo.py --ecrire-tables` (résultats : `journal
 - **Journal des paris** (03 → 12/12, hors 13/12 en attente) : 32 propositions, 3 jouées (couplé 2-8 du 03/12 perdu, mise non notée ; simple 1 du 04/12 perdu −0,5 u ; combinaison du 08/12 gagnée, 10,45 € pour 10 €). Simples gagnants proposés : 7 gagnants sur 21 pour 9,8 attendus (écart −1,3 écart-type) ; dont « ✅ très sûr » : 2 sur 9 pour 5,0 attendus (−2 écarts-types, à surveiller, échantillon très petit). À la cote du matin, les 21 simples auraient rendu environ −37 %.
 
 **Changement** : aucun paramètre modifié (version 2026-12-13-recalibration, tables jockeys et entraîneurs mises à jour). Rien ne bat le marché sur la période de test.
+
+## 20/12/2026 — recalibration du dimanche
+
+Script : `scripts/recalibration_hebdo.py --ecrire-tables` (résultats : `journal/tests/recalibration_hebdo_2026-12-20.json`) ; placé : `scripts/test_mc.py` sur 2 500 courses tirées au hasard dans le test (1 720 retenues). Données : base + `data/quotidien/2026-12.csv` (02 → 19/12), 469 933 lignes (aucun doublon), 40 406 courses avec arrivée du 02/12/2024 au 19/12/2026 (trot 19 062, plat 18 369, obstacles 2 975). Apprentissage avant le 19/06/2026, test du 19/06 au 19/12/2026 (10 586 courses, dont 6 800 avec toutes les cotes).
+
+| Paramètre | Actuel → ré-appris | Test (logloss) | Décision |
+|---|---|---|---|
+| Exposant biais favori-outsider | PLAT 1,116 → 1,123 ; TROT 1,114 → 1,133 ; OBST. 1,064 → 1,089 | 1,92876 → 1,92886 ; 1,83475 → 1,83491 ; 1,82277 → 1,82286 (moins bon) | inchangé |
+| λ de Harville (2e) | PLAT 0,82 → 0,819 ; TROT 0,73 → 0,733 ; OBST. 1,0 → 0,809 | PLAT et TROT identiques ; OBST. 1,8009 → 1,7953 (627 courses, 3e semaine meilleure) | **OBSTACLE → 0,81** |
+| Mouvement de cote | baisse > 40 % 2,16 → 2,48 ; 20-40 % 1,47 → 1,60 ; 5-20 % 1,16 → 1,20 ; hausses 0,87/0,75/0,55/0,27 → 0,92/0,79/0,57/0,30 | 1,88103 → 1,88042 (gain minime, 2e semaine) ; la cote au départ fait mieux (1,8710) | **mis à jour** (n'intervient que sans cote au départ) |
+| Équation du départ v2 | écart max 0,0002 | 1,86679 = 1,86678 (marché 1,8743) ; 1er choix 34,0 % (marché 33,6 %) | inchangée |
+| Équation du matin | écart max 0,006 | 1,97079 → 1,97068 (marché du matin 1,9883) ; gain 0,0001, négligeable | inchangée |
+| Placé : Monte Carlo contre Harville | — | PLAT 0,5049 → 0,5020 ; TROT 0,5037 → 0,4915 | Monte Carlo confirmé |
+| Couplé (test_mc, simple) | — | PLAT Harville 3,2196, Harville escompté 3,2126, MC 3,2148 ; TROT 3,3195 / 3,2940 / 3,3359 | λ escompté confirmé |
+
+- **Critères hors cote** : seuls, 1er choix gagnant 22 % (plat), 25 % (trot), 26 % (obstacles). Benter avec la cote du matin : plat 2,0479 → 2,0343, trot 1,9543 → 1,9469, obstacles 1,9201 → 1,9095 (déjà dans l'équation du matin) ; avec la cote au départ : poids des critères −0,10 à 0, aucun gain.
+- **Rendement réel d'un pari gagnant (test, cote au départ)** : −24,0 % sur 91 605 partants ; de −11 % (cote 2 à 3) à −45 % (cote > 40) ; plat −22 %, trot −25 %, obstacles −22 %. Mêmes 6 hippodromes positifs au test que la semaine dernière (Agen, Châtelaillon, Maure-de-Bretagne, Meslay-du-Maine, Rambouillet, Varig Orkla), tous négatifs à l'apprentissage sauf Varig Orkla : rien de confirmé.
+- **Composite expérimental** (667 courses du 02 au 19/12) : logloss marché 1,9599, équation officielle 1,9585, composite honnête 1,9606, triche 1,9604. Pas adopté.
+- **Pistes à re-tester** et **cote de consensus** : 667 courses postérieures au 01/12 et 17 jours de relevés : reporté (4 semaines de relevés le 03/01/2027).
+- Tables `config/jockeys_12mois.csv` (1 914 lignes) et `config/entraineurs_12mois.csv` (2 066 lignes) recalculées sur le 19/12/2025 → 19/12/2026.
+- **Journal des paris** (03 → 19/12 ; 20/12 en attente) : 39 simples gagnants proposés, 14 gagnants pour 17,0 attendus (−0,9 écart-type ; rendement à la cote du matin −15 %, au départ −4 %). « ✅ très sûr » : 2 sur 12 pour 6,4 attendus (environ −2,5 écarts-types, à surveiller de près). Joués (passés au contrôle) : 5 simples, 4 gagnés, +1,05 u ; 2 combinaisons jouées, 2 gagnées (+0,45 € et +2,60 € pour 10 €) ; couplé du 03/12 perdu (mise non notée). Le contrôle avant départ garde peu de courses mais les gardées ont bien fini (4 sur 5 simples).
+
+**Changements** : λ de Harville OBSTACLE 1,0 → 0,81 et multiplicateurs de mouvement de cote ré-appris (version 2026-12-20-recalibration). Gains faibles. Rien ne bat le marché sur la période de test.

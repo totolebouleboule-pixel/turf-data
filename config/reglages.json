@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13-recalibration",
+  "version": "2026-12-20-recalibration",
   "source_calibration": "data/historique_2024-12-02_2026-12-01.csv.gz : 39 614 courses, dont 29 659 avec toutes les cotes ; entraînement jusqu'au 31/05/2026, test du 01/06 au 01/12/2026",
   "conclusion": "Le marché au départ est très bien calibré. Aucun critère ni aucune poche (pays, hippodrome, tranche de cote) ne bat la commission du PMU de façon stable. Meilleure stratégie testée : trot, valeur au matin >= 1,2 et cote qui ne monte pas de plus de 25 %, -3,8 % sur 18 mois de test glissant (positif seulement sur les 6 derniers mois).",
   "marche": {
@@ -9,14 +9,14 @@
       "OBSTACLE": 1.064
     },
     "multiplicateur_mouvement_cote_vs_proba_matin": {
-      "baisse_plus_40pct": 2.16,
-      "baisse_20_40pct": 1.47,
-      "baisse_5_20pct": 1.16,
+      "baisse_plus_40pct": 2.48,
+      "baisse_20_40pct": 1.6,
+      "baisse_5_20pct": 1.2,
       "stable_5pct": 1.0,
-      "hausse_5_20pct": 0.87,
-      "hausse_20_40pct": 0.75,
-      "hausse_40_100pct": 0.55,
-      "hausse_plus_100pct": 0.27
+      "hausse_5_20pct": 0.92,
+      "hausse_20_40pct": 0.79,
+      "hausse_40_100pct": 0.57,
+      "hausse_plus_100pct": 0.3
     },
     "ajustement_criteres_max_si_cote_depart": 0.0,
     "combinaison_matin_benter": {
@@ -34,13 +34,13 @@
     "lambda_harville": {
       "PLAT": 0.82,
       "TROT": 0.73,
-      "OBSTACLE": 1.0
+      "OBSTACLE": 0.81
     },
     "monte_carlo_place": {
       "PLAT": true,
       "TROT": true
     },
-    "lambda_harville_note": "06/12/2026 : appris sur déc. 2024 -> 04/06/2026 avec les probabilités corrigées du biais, testés sur 05/06 -> 05/12/2026 : logloss du 2e PLAT 1,9293 -> 1,9256 (6 mois sur 6 meilleurs), TROT 2,0082 -> 2,0053 (5 sur 6, 1 égal). OBSTACLE : 0,81 ferait mieux (1,7890 -> 1,7850) mais l'écart n'est pas significatif (± 0,006) : gardé à 1,0."
+    "lambda_harville_note": "06/12/2026 : appris sur déc. 2024 -> 04/06/2026 avec les probabilités corrigées du biais, testés sur 05/06 -> 05/12/2026 : logloss du 2e PLAT 1,9293 -> 1,9256 (6 mois sur 6 meilleurs), TROT 2,0082 -> 2,0053 (5 sur 6, 1 égal). OBSTACLE : 0,81 ferait mieux (1,7890 -> 1,7850) mais l'écart n'est pas significatif (± 0,006) : gardé à 1,0. 20/12/2026 : OBSTACLE passé à 0,81 (appris sur l'apprentissage, meilleur au test pour la 3e semaine : 1,8009 -> 1,7953 sur 627 courses ; gain proche de l'incertitude, à surveiller)."
   },
   "criteres_sans_cote": {
     "ordre_importance": [
