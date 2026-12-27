@@ -339,3 +339,26 @@ Script : `scripts/recalibration_hebdo.py --ecrire-tables` (résultats : `journal
 - **Journal des paris** (03 → 19/12 ; 20/12 en attente) : 39 simples gagnants proposés, 14 gagnants pour 17,0 attendus (−0,9 écart-type ; rendement à la cote du matin −15 %, au départ −4 %). « ✅ très sûr » : 2 sur 12 pour 6,4 attendus (environ −2,5 écarts-types, à surveiller de près). Joués (passés au contrôle) : 5 simples, 4 gagnés, +1,05 u ; 2 combinaisons jouées, 2 gagnées (+0,45 € et +2,60 € pour 10 €) ; couplé du 03/12 perdu (mise non notée). Le contrôle avant départ garde peu de courses mais les gardées ont bien fini (4 sur 5 simples).
 
 **Changements** : λ de Harville OBSTACLE 1,0 → 0,81 et multiplicateurs de mouvement de cote ré-appris (version 2026-12-20-recalibration). Gains faibles. Rien ne bat le marché sur la période de test.
+
+## 27/12/2026 — recalibration du dimanche
+
+Script : `scripts/recalibration_hebdo.py --ecrire-tables` (résultats : `journal/tests/recalibration_hebdo_2026-12-27.json`) ; placé et couplé : `scripts/test_mc.py` sur 2 500 courses tirées au hasard dans le test (1 694 retenues). Données : base + `data/quotidien/2026-12.csv` (02 → 26/12), 473 531 lignes (aucun doublon), 40 717 courses avec arrivée du 02/12/2024 au 26/12/2026 (trot 19 204, plat 18 517, obstacles 2 996). Apprentissage avant le 26/06/2026, test du 26/06 au 26/12/2026 (10 463 courses).
+
+| Paramètre | Actuel → ré-appris | Test (logloss) | Décision |
+|---|---|---|---|
+| Exposant biais favori-outsider | PLAT 1,116 → 1,121 ; TROT 1,114 → 1,132 ; OBST. 1,064 → 1,092 | 1,93431 → 1,93436 ; 1,83254 → 1,83261 ; 1,83906 → 1,83947 (moins bon) | inchangé |
+| λ de Harville (2e) | PLAT 0,82 → 0,820 ; TROT 0,73 → 0,732 ; OBST. 0,81 → 0,808 | identiques à 0,0001 près | inchangé |
+| Mouvement de cote | ré-appris = actuel | 1,88266 = 1,88266 ; la cote au départ fait mieux (1,8732) | inchangé |
+| Équation du départ v2 | écart max 0,0016 | 1,86922 → 1,86923 (marché 1,8769) ; 1er choix 34,0 % (marché 33,6 %) | inchangée |
+| Équation du matin | écart max 0,007 | 1,97402 → 1,97386 (marché du matin 1,9921) ; gain 0,0002, négligeable | inchangée |
+| Placé : Monte Carlo contre Harville | — | PLAT 0,5064 → 0,5045 ; TROT 0,4892 → 0,4775 | Monte Carlo confirmé |
+| Couplé (test_mc) | — | PLAT Harville 3,2218, escompté 3,2165, MC 3,2201 ; TROT 3,2947 / 3,2756 / 3,2898 | λ escompté confirmé |
+
+- **Critères hors cote** : seuls, 1er choix gagnant 22 % (plat), 25 % (trot), 26 % (obstacles). Benter avec la cote du matin : plat 2,0586 → 2,0445, trot 1,9513 → 1,9438, obstacles 1,9349 → 1,9244 (déjà dans l'équation du matin) ; avec la cote au départ : poids des critères −0,10 à 0, aucun gain.
+- **Rendement réel d'un pari gagnant (test, cote au départ)** : −24,3 % sur 90 712 partants ; de −11 % (cote 2 à 3) à −45 % (cote > 40) ; plat −22 %, trot −26 %, obstacles −21 %. 7 hippodromes positifs au test (les 6 habituels + San Isidro), tous négatifs à l'apprentissage sauf Varig Orkla (162 puis 200 partants) : rien de confirmé.
+- **Composite expérimental** (888 courses du 02 au 26/12) : logloss marché 1,9387, équation officielle 1,9361, composite honnête 1,9396, triche 1,9402. Pas adopté (moins bon, et loin des 2 000 courses).
+- **Pistes à re-tester** et **cote de consensus** : 888 courses postérieures au 01/12 et 24 jours de relevés : reporté (4 semaines de relevés le 03/01/2027).
+- Tables `config/jockeys_12mois.csv` (1 925 lignes) et `config/entraineurs_12mois.csv` (2 071 lignes) recalculées sur le 26/12/2025 → 26/12/2026.
+- **Journal des paris** (03 → 26/12 ; 27/12 en attente) : 59 simples gagnants proposés et jugés, 21 gagnants pour 26,7 attendus (−1,5 écart-type ; rendement à la cote du matin −24 %). « ✅ très sûr » : 8 sur 23 pour 12,2 attendus (−1,8 écart-type ; 35 % de gagnants contre 63 à 68 % annoncés), 4e semaine de sous-performance. Joués (passés au contrôle) : 8 simples, 5 gagnés, +0,45 u ; 3 combinaisons de 10 € : +0,45 €, +2,60 €, −10 € (25/12) ; couplé du 03/12 perdu (mise non notée).
+
+**Changement** : aucun paramètre modifié (version 2026-12-27-recalibration, tables jockeys et entraîneurs mises à jour). Rien ne bat le marché sur la période de test.
