@@ -84,7 +84,11 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-25,2,3,PRIX DE GLASGOW,"Simple gagnant 3 NEXTOBE HAS (indicatif, sans valeur)",0.391,1.9,0.74,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-1-7-6, le 3 aurait perdu)",0
 2026-12-25,2,5,PRIX JEAN DOUMEN,"Simple gagnant 2 STUPEFIANTE (indicatif, sans valeur)",0.385,2.1,0.81,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-1-11-10, le 2 aurait perdu)",0
 2026-12-25,1,6,PRIX DE LUYNES,"Combinaison 10 € gagnants 5-6-8 (6,80/1,70/1,50 €)",0.781,,0.85,,"perdu (JOUER au contrôle de 15h35, NE PAS JOUER signalé à 15h42 ; arrivée 7-3-5-8, gagnant 7 non couvert)",-10 €
-2026-12-26,4,7,PRIX DE CAVIGNY,"Simple gagnant 11 NAZKO BELLO (indicatif, sans valeur, ✅ très sûr)",0.612,1.2,0.73,0.5,,
-2026-12-26,3,2,PRIX DU CHATEAU DU HERON BLANC,"Simple gagnant 6 OLYMPIC MESSAGE (indicatif, sans valeur, ✅ très sûr)",0.428,1.5,0.64,0.5,,
-2026-12-26,1,2,PRIX DU MERLERAULT,"Simple gagnant 10 NEPTUNE DE JEAN (indicatif, sans valeur, ✅ très sûr)",0.437,1.8,0.79,0.5,,
-2026-12-26,1,2,PRIX DU MERLERAULT,"Combinaison 10 € gagnants 10-5-2 (6,20/1,90/1,90 €)",0.791,,0.88,,,
+2026-12-26,4,7,PRIX DE CAVIGNY,"Simple gagnant 11 NAZKO BELLO (indicatif, sans valeur, ✅ très sûr)",0.612,1.2,0.73,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 10-6-9-2, le 11 aurait perdu)",0
+2026-12-26,3,2,PRIX DU CHATEAU DU HERON BLANC,"Simple gagnant 6 OLYMPIC MESSAGE (indicatif, sans valeur, ✅ très sûr)",0.428,1.5,0.64,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-6-2-4, le 6 2e, aurait perdu)",0
+2026-12-26,1,2,PRIX DU MERLERAULT,"Simple gagnant 10 NEPTUNE DE JEAN (indicatif, sans valeur, ✅ très sûr)",0.437,1.8,0.79,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 10-4-9-5, le 10 aurait gagné)",0
+2026-12-26,1,2,PRIX DU MERLERAULT,"Combinaison 10 € gagnants 10-5-2 (6,20/1,90/1,90 €)",0.791,,0.88,,"non joué (NE PAS JOUER au contrôle ; arrivée 10-4-9-5, aurait gagné via le 10)",0
+2026-12-27,1,6,PRIX DE MONTBRISON,"Simple gagnant 9 KERVELEAN (indicatif, sans valeur, ✅ très sûr)",0.699,1.3,0.91,0.5,,
+2026-12-27,3,1,PRIX DU BOULEVARD DES PYRENEES,"Simple gagnant 2 SARMAD (indicatif, sans valeur, ✅ très sûr)",0.830,1.1,0.91,0.5,,
+2026-12-27,2,1,PRIX MONT MAUDIT,"Simple gagnant 8 SUPER CROWN (indicatif, sans valeur, ✅ très sûr)",0.569,1.6,0.91,0.5,,
+2026-12-27,1,6,PRIX DE MONTBRISON,"Combinaison 10 € gagnants 9-6-10 (8,30/0,90/0,80 €)",0.821,,0.88,,,
