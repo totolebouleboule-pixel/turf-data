@@ -92,7 +92,7 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-27,3,1,PRIX DU BOULEVARD DES PYRENEES,"Simple gagnant 2 SARMAD (indicatif, sans valeur, ✅ très sûr)",0.830,1.1,0.91,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 5-2-1-4, le 2 2e, aurait perdu)",0
 2026-12-27,2,1,PRIX MONT MAUDIT,"Simple gagnant 8 SUPER CROWN (indicatif, sans valeur, ✅ très sûr)",0.569,1.6,0.91,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 7-8-5-4, le 8 2e, aurait perdu)",0
 2026-12-27,1,6,PRIX DE MONTBRISON,"Combinaison 10 € gagnants 9-6-10 (8,30/0,90/0,80 €)",0.821,,0.88,,"gagné via le 10 (contrôle avant départ manquant ; arrivée 10-4-2-7 ; rapport définitif 4,30 : 0,80 € × 4,30 = 3,44 € pour 10 € ; à la cote du matin 13 : 10,40 €)",-6.56 €
-2026-12-28,4,7,PRIX ASSOCIATION LES CYCLOS DE LA COTE D'AMOUR,"Simple gagnant 2 FLYING FLASH (indicatif, sans valeur, ✅ très sûr)",0.528,1.5,0.79,0.5,,
-2026-12-28,2,5,GRAND PRIX BARON D'ARDEUIL AOC BUZET,"Simple gagnant 11 KOTKIE (indicatif, sans valeur)",0.426,2.1,0.89,0.5,,
-2026-12-28,2,8,GRAND PRIX DYNAVENA,"Simple gagnant 11 KANTO AVIS (indicatif, sans valeur)",0.414,2.2,0.91,0.5,,
-2026-12-28,2,5,GRAND PRIX BARON D'ARDEUIL AOC BUZET,"Combinaison 10 € gagnants 11-5-9 (5,20/2,70/2,10 €)",0.850,,0.94,,,
+2026-12-28,4,7,PRIX ASSOCIATION LES CYCLOS DE LA COTE D'AMOUR,"Simple gagnant 2 FLYING FLASH (indicatif, sans valeur, ✅ très sûr)",0.528,1.5,0.79,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 3-4-2-1, le 2 3e, aurait perdu)",0
+2026-12-28,2,5,GRAND PRIX BARON D'ARDEUIL AOC BUZET,"Simple gagnant 11 KOTKIE (indicatif, sans valeur)",0.426,2.1,0.89,0.5,"gagné (JOUER au contrôle ; arrivée 11-9-10-1 ; rapport définitif 2,40, cote du matin 2,1)",0.55
+2026-12-28,2,8,GRAND PRIX DYNAVENA,"Simple gagnant 11 KANTO AVIS (indicatif, sans valeur)",0.414,2.2,0.91,0.5,"gagné (JOUER au contrôle ; arrivée 11-6-10-7 ; rapport définitif 2,50, cote du matin 2,2)",0.6
+2026-12-28,2,5,GRAND PRIX BARON D'ARDEUIL AOC BUZET,"Combinaison 10 € gagnants 11-5-9 (5,20/2,70/2,10 €)",0.850,,0.94,,"gagné (JOUER au contrôle ; arrivée 11-9-10-1 ; mises recalculées 6,10/2,50/1,40 € : 6,10 € × 2,40 = 14,64 € pour 10 €)",+4.64 €
