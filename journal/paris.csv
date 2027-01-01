@@ -104,7 +104,11 @@ date,reunion,course,nom_course,pari,probabilite,cote_matin,valeur,mise_unites,re
 2026-12-30,4,3,PRIX DE THOISSEY,"Simple gagnant 4 NANCA DU VIVIER (indicatif, sans valeur)",0.457,1.6,0.73,0.5,"non joué (NE PAS JOUER au contrôle ; arrivée 2-1-3, aurait perdu)",0
 2026-12-30,4,7,PRIX DES EGLANTIERS,Simple gagnant 1 OCTAVE QUARTO (valeur),0.154,7.9,1.22,0.5,non joué (n°1 non partant ; NE PAS JOUER au contrôle),0
 2026-12-30,4,3,PRIX DE THOISSEY,"Combinaison 10 € gagnants 4-6-2 (7,00/1,50/1,50 €)",0.739,,0.88,,"non joué (NE PAS JOUER au contrôle ; arrivée 2-1-3, aurait gagné via le 2)",0
-2026-12-31,2,1,PRIX DE L'ESTERON,"Simple gagnant 3 IRISH VOCATION (indicatif, sans valeur, ✅ très sûr)",0.510,1.7,0.87,0.5,,
-2026-12-31,2,4,PRIX DU CAP ROUX,"Simple gagnant 1 ROCK AND ROLL (indicatif, sans valeur)",0.368,2.5,0.92,0.5,,
-2026-12-31,2,1,PRIX DE L'ESTERON,"Combinaison 10 € gagnants 3-1 (6,60/3,40 €)",0.757,,0.85,,,
-2026-12-31,2,4,PRIX DU CAP ROUX,"Combinaison 10 € gagnants 1-3-7 (5,20/2,90/1,90 €)",0.651,,0.85,,,
+2026-12-31,2,1,PRIX DE L'ESTERON,"Simple gagnant 3 IRISH VOCATION (indicatif, sans valeur, ✅ très sûr)",0.510,1.7,0.87,0.5,"perdu (JOUER au contrôle ; arrivée 2-3-1-5, le 3 2e ; rapport du gagnant 11,10)",-0.5
+2026-12-31,2,4,PRIX DU CAP ROUX,"Simple gagnant 1 ROCK AND ROLL (indicatif, sans valeur)",0.368,2.5,0.92,0.5,"gagné (JOUER au contrôle ; arrivée 1-7-3-6 ; rapport définitif 1,80, cote du matin 2,5)",0.75
+2026-12-31,2,1,PRIX DE L'ESTERON,"Combinaison 10 € gagnants 3-1 (6,60/3,40 €)",0.757,,0.85,,"perdu (JOUER au contrôle ; arrivée 2-3-1-5, gagnant 2 non couvert)",-10 €
+2026-12-31,2,4,PRIX DU CAP ROUX,"Combinaison 10 € gagnants 1-3-7 (5,20/2,90/1,90 €)",0.651,,0.85,,"gagné (JOUER au contrôle ; arrivée 1-7-3-6 ; mises recalculées 8,10/0,90/1,00 € : 8,10 € × 1,80 = 14,58 € pour 10 €)",+4.58 €
+2027-01-01,2,2,PRIX CHARLES DAGUILHON-PUJOL,"Simple gagnant 3 NEUTRINO (indicatif, sans valeur, ✅ très sûr)",0.631,1.5,0.95,0.5,,
+2027-01-01,2,3,PRIX LOUIS SALLENAVE,"Simple gagnant 3 MACALO DE GREZ (indicatif, sans valeur)",0.352,2.5,0.88,0.5,,
+2027-01-01,2,2,PRIX CHARLES DAGUILHON-PUJOL,"Combinaison 10 € gagnants 3-7-5 (7,20/1,70/1,10 €)",0.831,,0.90,,,
+2027-01-01,2,3,PRIX LOUIS SALLENAVE,"Combinaison 10 € gagnants 3-2-1 (4,70/2,70/2,60 €)",0.767,,0.89,,,
